@@ -5,15 +5,21 @@ const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 
 export type Difficulty = "easy" | "medium" | "hard";
 
-async function askGroq(prompt: string): Promise<string> {
+async function askGroq(prompt: string, model: string = "llama-3.1-8b-instant"): Promise<string> {
   const completion = await groq.chat.completions.create({
-    model: "llama-3.1-8b-instant",
+    model,
     messages: [{ role: "user", content: prompt }],
     temperature: 0.7,
     max_tokens: 4096,
   });
   return completion.choices[0]?.message?.content ?? "";
 }
+
+// Larger, more reliable model for tasks where an internally-inconsistent
+// answer is a correctness bug, not just a quality nit (e.g. MCQ generation —
+// the 8b-instant model would sometimes pick a correctAnswer index that
+// contradicted its own explanation text).
+const REASONING_MODEL = "llama-3.3-70b-versatile";
 
 // --- AI MCQ Generation ---
 export async function generateMCQs(
@@ -49,7 +55,7 @@ Return ONLY a valid JSON array. No markdown, no explanation, no extra text:
   {
     "question": "Question text here?",
     "options": ["Option A", "Option B", "Option C", "Option D"],
-    "correctAnswer": 0,
+    "correctAnswerText": "The exact text of the correct option, copied character-for-character from options",
     "explanation": "Brief explanation of why this is correct",
     "topic": "specific topic name",
     "difficulty": "${difficulty}"
@@ -57,18 +63,22 @@ Return ONLY a valid JSON array. No markdown, no explanation, no extra text:
 ]
 
 Rules:
-- correctAnswer is the index (0-3) of the correct option
+- correctAnswerText must be an exact copy of one of the 4 strings in "options" — do not paraphrase it
+- Write the explanation first in your reasoning, then set correctAnswerText to match that reasoning exactly
 - Make options plausible and not obviously wrong
 - Explanation should be 1-2 sentences
 - Return ONLY the JSON array, no other text`;
 
-  const rawContent = await askGroq(prompt);
+  const rawContent = await askGroq(prompt, REASONING_MODEL);
 
   let questions: MCQQuestion[] = [];
   try {
     const clean = rawContent.replace(/```json|```/g, "").trim();
     const parsed = JSON.parse(clean);
-    questions = Array.isArray(parsed) ? parsed : parsed.questions || [];
+    const raw = Array.isArray(parsed) ? parsed : parsed.questions || [];
+    questions = raw
+      .map((q: any) => resolveCorrectAnswer(q))
+      .filter((q: MCQQuestion | null): q is MCQQuestion => q !== null);
   } catch {
     questions = [];
   }
@@ -78,6 +88,42 @@ Rules:
   }
 
   return questions;
+}
+
+// Derives the correctAnswer index deterministically from correctAnswerText
+// by matching it against options, instead of trusting a model-picked index
+// directly — the model is far more reliable at copying the right option's
+// text than at converting that choice into an array index. Falls back to
+// a numeric correctAnswer field (or a fuzzy substring match) if present.
+function resolveCorrectAnswer(q: any): MCQQuestion | null {
+  if (!q?.question || !Array.isArray(q?.options) || q.options.length < 2) return null;
+
+  const norm = (s: string) => (s ?? "").trim().toLowerCase();
+  let index = -1;
+
+  if (typeof q.correctAnswerText === "string") {
+    index = q.options.findIndex((opt: string) => norm(opt) === norm(q.correctAnswerText));
+    if (index === -1) {
+      index = q.options.findIndex(
+        (opt: string) => norm(opt).includes(norm(q.correctAnswerText)) || norm(q.correctAnswerText).includes(norm(opt))
+      );
+    }
+  }
+
+  if (index === -1 && typeof q.correctAnswer === "number") {
+    index = q.correctAnswer;
+  }
+
+  if (index < 0 || index >= q.options.length) return null;
+
+  return {
+    question: q.question,
+    options: q.options,
+    correctAnswer: index,
+    explanation: q.explanation ?? "",
+    topic: q.topic ?? "",
+    difficulty: q.difficulty ?? "medium",
+  };
 }
 
 // --- Flashcard Generation ---
