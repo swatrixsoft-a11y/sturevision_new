@@ -21,7 +21,7 @@ const links = {
 
 export default function Footer() {
   return (
-    <footer className="bg-slate-900 text-slate-400 py-16">
+    <footer className="bg-ink-panel text-slate-400 py-16">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-4 gap-10 mb-12">
           {/* Brand */}

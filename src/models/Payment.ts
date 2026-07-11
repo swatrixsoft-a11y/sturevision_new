@@ -7,7 +7,7 @@ const PaymentSchema = new Schema(
     razorpayPaymentId: { type: String },
     razorpaySignature: { type: String },
     planId: { type: String, required: true },
-    plan: { type: String, enum: ["pro", "premium"], required: true },
+    plan: { type: String, enum: ["pro", "premium", "notes_subject", "notes_bundle"], required: true },
     amount: { type: Number, required: true }, // in paise (₹99 = 9900)
     currency: { type: String, default: "INR" },
     status: {
@@ -16,6 +16,7 @@ const PaymentSchema = new Schema(
       default: "created",
     },
     expiresAt: { type: Date },
+    subjectUnlocked: { type: String },
   },
   { timestamps: true }
 );

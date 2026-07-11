@@ -18,6 +18,7 @@ export interface User {
   level: number;
   badges: Badge[];
   subscription: Subscription;
+  notesEntitlements: NotesEntitlements;
   weakTopics: WeakTopic[];
   revisionQueue: RevisionQueueItem[];
   createdAt: Date;
@@ -29,6 +30,14 @@ export interface Subscription {
   startDate?: Date;
   expiresAt?: Date;
   razorpaySubscriptionId?: string;
+}
+
+export interface NotesEntitlements {
+  freeSubject: string | null;
+  freeSubjectChosenAt?: Date;
+  purchasedSubjects: string[];
+  allNotesUnlocked: boolean;
+  allNotesUnlockedAt?: Date;
 }
 
 export interface Badge {
@@ -163,6 +172,42 @@ export type Subject = (typeof SUBJECTS)[number];
 
 export const GRADES = ["9", "10", "11", "12"] as const;
 export type Grade = (typeof GRADES)[number];
+
+// ============================================
+// NOTES FEATURE — classes 1-12 (separate from the
+// 9-12-only GRADES/SUBJECTS used by quiz/flashcards)
+// ============================================
+export const NOTES_GRADES = [
+  "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12",
+] as const;
+export type NotesGrade = (typeof NOTES_GRADES)[number];
+
+export const NOTES_SUBJECTS_BY_BAND: Record<string, string[]> = {
+  "1-5": ["English", "Hindi", "Mathematics", "EVS", "General Knowledge"],
+  "6-8": ["English", "Hindi", "Mathematics", "Science", "Social Science", "Sanskrit"],
+  "9-12": [...SUBJECTS],
+};
+
+export function getNotesBandForGrade(grade: string): string {
+  const g = Number(grade);
+  if (g >= 1 && g <= 5) return "1-5";
+  if (g >= 6 && g <= 8) return "6-8";
+  return "9-12";
+}
+
+export function getNotesSubjectsForGrade(grade: string): string[] {
+  return NOTES_SUBJECTS_BY_BAND[getNotesBandForGrade(grade)] || [];
+}
+
+export function getAllNotesSubjects(): string[] {
+  const all = new Set<string>();
+  Object.values(NOTES_SUBJECTS_BY_BAND).forEach((subs) => subs.forEach((s) => all.add(s)));
+  return Array.from(all);
+}
+
+export function getGradesForNotesSubject(subject: string): string[] {
+  return NOTES_GRADES.filter((g) => getNotesSubjectsForGrade(g).includes(subject));
+}
 
 export const XP_PER_LEVEL = 500;
 export function getLevel(xp: number): number {

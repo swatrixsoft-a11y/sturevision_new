@@ -134,6 +134,42 @@ Keep it under 300 words. Use simple, clear language.`;
   return await askGroq(prompt);
 }
 
+// --- Notes Generation (from-scratch, no source content) ---
+export async function generateNotesContent(
+  grade: string,
+  subject: string,
+  chapter: string,
+  board: string = "CBSE"
+): Promise<string> {
+  const cacheKey = `notes:${board}:${grade}:${subject}:${chapter}`;
+
+  const cached = await redis.get(cacheKey);
+  if (cached) {
+    return decodeURIComponent(cached);
+  }
+
+  const prompt = `You are an expert ${subject} teacher writing study notes for a Class ${grade} ${board} student.
+
+Write detailed, exam-focused study notes for the chapter "${chapter}".
+
+Format as clean markdown with:
+- A short introduction
+- Headings for each key concept/topic
+- Bullet points for definitions, facts, and steps
+- Important formulas or dates (if applicable) called out clearly
+- A short "Key Points to Remember" summary at the end
+
+Keep the language simple and age-appropriate for Class ${grade}. Return ONLY the markdown notes, no preamble.`;
+
+  const content = await askGroq(prompt);
+
+  if (content?.trim()) {
+    await redis.set(cacheKey, content, 60 * 60 * 24 * 365); // 1 year — chapter content doesn't change
+  }
+
+  return content;
+}
+
 export interface MCQQuestion {
   question: string;
   options: string[];

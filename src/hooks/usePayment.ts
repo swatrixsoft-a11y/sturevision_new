@@ -26,7 +26,9 @@ export type PlanId =
   | "pro_monthly"
   | "pro_yearly"
   | "premium_monthly"
-  | "premium_yearly";
+  | "premium_yearly"
+  | "notes_subject"
+  | "notes_bundle";
 
 interface UsePaymentOptions {
   onSuccess?: () => void;
@@ -37,7 +39,7 @@ export function usePayment({ onSuccess, onError }: UsePaymentOptions = {}) {
   const [loading, setLoading] = useState(false);
   const { getToken } = useAuth();
 
-  async function pay(planId: PlanId, userEmail?: string, userName?: string) {
+  async function pay(planId: PlanId, userEmail?: string, userName?: string, subject?: string) {
     setLoading(true);
     try {
       const loaded = await loadRazorpayScript();
@@ -47,7 +49,7 @@ export function usePayment({ onSuccess, onError }: UsePaymentOptions = {}) {
       const res = await authedFetch(getToken, "/api/payment/create-order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ planId }),
+        body: JSON.stringify({ planId, subject }),
       });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
@@ -106,6 +108,9 @@ export function usePayment({ onSuccess, onError }: UsePaymentOptions = {}) {
                 razorpay_order_id: response.razorpay_order_id,
                 razorpay_signature: response.razorpay_signature,
                 planId,
+                subject,
+                amount: order.amount,
+                currency: order.currency,
               }),
             });
           } catch (_) {

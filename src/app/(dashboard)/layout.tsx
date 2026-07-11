@@ -48,7 +48,7 @@ export default async function DashboardLayout({
   }
 
   return (
-    <div className="min-h-screen bg-[#080b14] flex">
+    <div className="min-h-screen bg-ink flex">
       {/* Sidebar */}
       <DashboardSidebar />
 

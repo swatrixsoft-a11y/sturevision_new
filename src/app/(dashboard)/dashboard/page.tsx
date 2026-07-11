@@ -46,8 +46,8 @@ function OnboardingGuide() {
     {
       step: "1",
       icon: Upload,
-      color: "from-violet-600/20 to-violet-600/5 border-violet-500/20",
-      iconColor: "text-violet-400",
+      color: "from-cyan-600/20 to-cyan-600/5 border-cyan-500/20",
+      iconColor: "text-cyan-400",
       title: "Upload your notes",
       desc: "Upload a PDF or paste your chapter notes. Our AI reads everything.",
       href: "/upload",
@@ -86,10 +86,10 @@ function OnboardingGuide() {
   ];
 
   return (
-    <div className="glass-card rounded-2xl p-6 border border-violet-500/10 bg-gradient-to-br from-violet-900/10 to-transparent">
+    <div className="glass-card rounded-2xl p-6 border border-emerald-500/10 bg-gradient-to-br from-emerald-900/10 to-transparent">
       <div className="mb-6">
         <h2 className="text-white font-bold text-lg flex items-center gap-2">
-          <BookOpen size={18} className="text-violet-400" />
+          <BookOpen size={18} className="text-emerald-400" />
           Welcome! Here&apos;s how Sturevision works
         </h2>
         <p className="text-slate-500 text-sm mt-1">
@@ -111,7 +111,7 @@ function OnboardingGuide() {
             </div>
             <h3 className="text-white font-bold text-sm mb-1">{s.title}</h3>
             <p className="text-slate-500 text-xs mb-3 leading-relaxed">{s.desc}</p>
-            <span className="text-xs font-semibold text-violet-400 group-hover:text-violet-300 transition-colors">
+            <span className="text-xs font-semibold text-emerald-400 group-hover:text-emerald-300 transition-colors">
               {s.cta}
             </span>
           </Link>
@@ -133,7 +133,7 @@ function SubjectOverview({
   return (
     <div className="glass-card rounded-2xl p-6 border border-white/5">
       <h2 className="text-white font-bold flex items-center gap-2 mb-4">
-        <BookOpen size={18} className="text-blue-400" />
+        <BookOpen size={18} className="text-emerald-400" />
         Your Active Subjects
       </h2>
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
@@ -141,14 +141,14 @@ function SubjectOverview({
           <Link
             key={s.subject}
             href="/quiz"
-            className="p-4 rounded-xl bg-white/3 border border-white/5 hover:border-violet-500/20 transition-all group"
+            className="p-4 rounded-xl bg-white/3 border border-white/5 hover:border-emerald-500/20 transition-all group"
           >
             <div className="text-2xl mb-2">{subjectEmoji(s.subject)}</div>
             <p className="text-white font-semibold text-sm truncate">{s.subject}</p>
             <p className="text-slate-500 text-xs mt-0.5">{s.count} session{s.count !== 1 ? "s" : ""}</p>
             <div className="mt-2 h-1 bg-white/5 rounded-full overflow-hidden">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-violet-500 to-blue-500"
+                className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-amber-500"
                 style={{ width: `${s.avgAccuracy}%` }}
               />
             </div>
@@ -241,7 +241,7 @@ export default async function DashboardPage() {
       label: "XP Points",
       value: (user?.xpPoints ?? 0).toLocaleString(),
       icon: "⚡",
-      color: "text-violet-400",
+      color: "text-cyan-400",
       subtext: `Level ${user?.level ?? 1}`,
     },
     {
@@ -311,7 +311,7 @@ export default async function DashboardPage() {
       <div className="glass-card rounded-2xl p-6 border border-white/5">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-white font-bold flex items-center gap-2">
-            <Calendar size={18} className="text-violet-400" />
+            <Calendar size={18} className="text-emerald-400" />
             Today&apos;s Revision Queue
             {revisionsDueToday.length > 0 && (
               <span className="text-xs px-2 py-0.5 rounded-full bg-red-500/15 text-red-400 border border-red-500/20">
@@ -321,7 +321,7 @@ export default async function DashboardPage() {
           </h2>
           <Link
             href="/scheduler"
-            className="text-violet-400 text-sm hover:text-violet-300 flex items-center gap-1"
+            className="text-emerald-400 text-sm hover:text-emerald-300 flex items-center gap-1"
           >
             View all <ArrowRight size={14} />
           </Link>
@@ -349,7 +349,7 @@ export default async function DashboardPage() {
             {revisionsDueToday.slice(0, 5).map((item) => (
               <div
                 key={item.sessionId}
-                className="flex items-center justify-between p-4 rounded-xl bg-white/3 border border-violet-500/10 hover:border-violet-500/20 transition-all group"
+                className="flex items-center justify-between p-4 rounded-xl bg-white/3 border border-emerald-500/10 hover:border-emerald-500/20 transition-all group"
               >
                 <div className="flex items-center gap-3">
                   <span className="text-xl">{subjectEmoji(item.subject)}</span>
@@ -374,7 +374,7 @@ export default async function DashboardPage() {
             {revisionsDueToday.length > 5 && (
               <Link
                 href="/scheduler"
-                className="block text-center text-violet-400 text-sm py-2 hover:text-violet-300"
+                className="block text-center text-emerald-400 text-sm py-2 hover:text-emerald-300"
               >
                 +{revisionsDueToday.length - 5} more →
               </Link>
@@ -389,15 +389,15 @@ export default async function DashboardPage() {
       {/* Quick actions */}
       <div>
         <h2 className="text-white font-bold text-lg mb-4 flex items-center gap-2">
-          <Zap size={18} className="text-violet-400" />
+          <Zap size={18} className="text-emerald-400" />
           Quick Actions
         </h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
             {
               icon: Upload, label: "Upload & Generate", desc: "Create MCQs + flashcards from your notes",
-              href: "/upload", color: "from-violet-600/20 to-violet-600/10",
-              border: "border-violet-500/20", iconColor: "text-violet-400",
+              href: "/upload", color: "from-cyan-600/20 to-cyan-600/10",
+              border: "border-cyan-500/20", iconColor: "text-cyan-400",
             },
             {
               icon: Brain, label: "Start Quiz", desc: "AI-generated practice questions",
@@ -464,7 +464,7 @@ export default async function DashboardPage() {
                     <span className="text-orange-400 font-bold text-sm">{t.accuracy}%</span>
                     <Link
                       href="/quiz"
-                      className="block text-[10px] text-violet-400 hover:text-violet-300 mt-0.5"
+                      className="block text-[10px] text-emerald-400 hover:text-emerald-300 mt-0.5"
                     >
                       Retry →
                     </Link>

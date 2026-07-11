@@ -1,15 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import crypto from "node:crypto";
-import { connectDB } from "@/lib/mongodb";
-import { User } from "@/models/User";
-import { Payment } from "@/models/Payment";
-
-const PLAN_MAP: Record<string, { plan: string; months: number }> = {
-  pro_monthly: { plan: "pro", months: 1 },
-  pro_yearly: { plan: "pro", months: 12 },
-  premium_monthly: { plan: "premium", months: 1 },
-  premium_yearly: { plan: "premium", months: 12 },
-};
+import { applyPaymentEntitlement } from "@/lib/payments";
 
 export async function POST(req: NextRequest) {
   try {
@@ -30,45 +21,18 @@ export async function POST(req: NextRequest) {
     if (event.event === "payment.captured") {
       const entity = event.payload.payment.entity;
       const { notes, id: paymentId, order_id: orderId, amount, currency } = entity;
-      const { userId, planId } = notes || {};
+      const { userId, planId, subject } = notes || {};
 
       if (userId && planId) {
-        const { plan, months } = PLAN_MAP[planId] || { plan: "pro", months: 1 };
-        const expiresAt = new Date();
-        expiresAt.setMonth(expiresAt.getMonth() + months);
-
-        await connectDB();
-
-        // Save payment transaction
-        await Payment.findOneAndUpdate(
-          { razorpayOrderId: orderId },
-          {
-            userId,
-            razorpayOrderId: orderId,
-            razorpayPaymentId: paymentId,
-            planId,
-            plan,
-            amount,
-            currency,
-            status: "captured",
-            expiresAt,
-          },
-          { upsert: true, new: true }
-        );
-
-        // Update user subscription
-        await User.findOneAndUpdate(
-          { clerkId: userId },
-          {
-            $set: {
-              "subscription.plan": plan,
-              "subscription.status": "active",
-              "subscription.startDate": new Date(),
-              "subscription.expiresAt": expiresAt,
-            },
-          },
-          { upsert: true }
-        );
+        await applyPaymentEntitlement({
+          userId,
+          planId,
+          subject: subject || undefined,
+          orderId,
+          paymentId,
+          amount,
+          currency,
+        });
       }
     }
 

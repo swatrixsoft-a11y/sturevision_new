@@ -2,7 +2,17 @@
   "permissions": {
     "allow": [
       "Bash(npx tsc *)",
-      "Bash(npx next *)"
+      "Bash(npx next *)",
+      "Bash(nslookup -type=SRV _mongodb._tcp.cluster0.bhotuno.mongodb.net)",
+      "Bash(nslookup cluster0.bhotuno.mongodb.net)",
+      "Bash(nslookup google.com)",
+      "Bash(npm install *)",
+      "Bash(npx tsx *)",
+      "Bash(cd \"c:\\\\Users\\\\dec22\\\\Desktop\\\\sturevisionnew\\\\sturevision_new\" && rm scripts/verify-seed.mjs && rm -f /tmp/verify-seed.mjs)",
+      "Bash(node -e ' *)"
+    ],
+    "additionalDirectories": [
+      "\\tmp"
     ]
   }
 }

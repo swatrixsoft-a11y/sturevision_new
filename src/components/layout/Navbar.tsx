@@ -28,7 +28,7 @@ export default function Navbar() {
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
         scrolled
-          ? "bg-[#050508]/90 backdrop-blur-xl border-b border-white/5 shadow-xl shadow-black/30"
+          ? "bg-ink/90 backdrop-blur-xl border-b border-white/5 shadow-xl shadow-black/30"
           : "bg-transparent"
       )}
     >
@@ -58,7 +58,7 @@ export default function Navbar() {
               </Link>
               <Link
                 href="/register"
-                className="text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-2.5 rounded-xl transition-all shadow-md shadow-indigo-600/25 hover:shadow-indigo-500/35"
+                className="text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-2.5 rounded-xl transition-all shadow-md shadow-emerald-600/25 hover:shadow-emerald-500/35"
               >
                 Get started free →
               </Link>
@@ -66,7 +66,7 @@ export default function Navbar() {
             <SignedIn>
               <Link
                 href="/dashboard"
-                className="text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-2.5 rounded-xl transition-colors"
+                className="text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-2.5 rounded-xl transition-colors"
               >
                 Go to Dashboard
               </Link>
@@ -83,7 +83,7 @@ export default function Navbar() {
         </div>
 
         {mobileOpen && (
-          <div className="md:hidden py-4 border-t border-white/5 bg-[#0a0a12]">
+          <div className="md:hidden py-4 border-t border-white/5 bg-ink">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -101,7 +101,7 @@ export default function Navbar() {
                 </Link>
                 <Link
                   href="/register"
-                  className="text-sm font-semibold text-center bg-indigo-600 text-white py-3 rounded-xl"
+                  className="text-sm font-semibold text-center bg-emerald-600 text-white py-3 rounded-xl"
                 >
                   Get started free →
                 </Link>
@@ -109,7 +109,7 @@ export default function Navbar() {
               <SignedIn>
                 <Link
                   href="/dashboard"
-                  className="text-sm font-semibold text-center bg-indigo-600 text-white py-3 rounded-xl"
+                  className="text-sm font-semibold text-center bg-emerald-600 text-white py-3 rounded-xl"
                 >
                   Go to Dashboard
                 </Link>

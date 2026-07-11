@@ -47,7 +47,7 @@ function NotificationDropdown({
   return (
     <div
       ref={ref}
-      className="absolute right-0 top-full mt-2 w-80 bg-[#0f1629] border border-white/10 rounded-2xl shadow-2xl z-50 overflow-hidden"
+      className="absolute right-0 top-full mt-2 w-80 bg-ink-elevated border border-white/10 rounded-2xl shadow-2xl z-50 overflow-hidden"
     >
       <div className="flex items-center justify-between px-4 py-3 border-b border-white/5">
         <span className="text-sm font-semibold text-slate-300">Notifications</span>
@@ -58,7 +58,7 @@ function NotificationDropdown({
 
       {loading ? (
         <div className="flex justify-center py-8">
-          <Loader2 className="w-5 h-5 animate-spin text-violet-500" />
+          <Loader2 className="w-5 h-5 animate-spin text-emerald-500" />
         </div>
       ) : (
         <div className="divide-y divide-white/5">
@@ -112,8 +112,8 @@ function NotificationDropdown({
                   onClick={onClose}
                   className="flex items-center gap-3 px-4 py-2.5 hover:bg-white/5 transition-colors group"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-violet-500/15 flex items-center justify-center flex-shrink-0">
-                    <Calendar size={14} className="text-violet-400" />
+                  <div className="w-8 h-8 rounded-lg bg-emerald-500/15 flex items-center justify-center flex-shrink-0">
+                    <Calendar size={14} className="text-emerald-400" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium text-white truncate">{item.chapter}</p>
@@ -137,7 +137,7 @@ function NotificationDropdown({
             <Link
               href="/scheduler"
               onClick={onClose}
-              className="text-xs text-violet-400 hover:text-violet-300 flex items-center gap-1"
+              className="text-xs text-emerald-400 hover:text-emerald-300 flex items-center gap-1"
             >
               View full revision schedule <ArrowRight size={10} />
             </Link>
@@ -178,7 +178,7 @@ function SearchOverlay({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg bg-[#0f1629] border border-white/10 rounded-2xl shadow-2xl overflow-hidden"
+        className="w-full max-w-lg bg-ink-elevated border border-white/10 rounded-2xl shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Input */}
@@ -261,7 +261,7 @@ function SearchOverlay({
                             ? "text-emerald-400 border-emerald-500/20 bg-emerald-500/10"
                             : card.difficulty === "hard"
                             ? "text-red-400 border-red-500/20 bg-red-500/10"
-                            : "text-violet-400 border-violet-500/20 bg-violet-500/10"
+                            : "text-amber-400 border-amber-500/20 bg-amber-500/10"
                         )}
                       >
                         {card.difficulty}
@@ -284,8 +284,8 @@ function SearchOverlay({
                       onClick={onClose}
                       className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 transition-colors"
                     >
-                      <div className="w-8 h-8 rounded-lg bg-violet-500/15 flex items-center justify-center flex-shrink-0">
-                        <Brain size={14} className="text-violet-400" />
+                      <div className="w-8 h-8 rounded-lg bg-emerald-500/15 flex items-center justify-center flex-shrink-0">
+                        <Brain size={14} className="text-emerald-400" />
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-medium text-white truncate">{session.chapter}</p>
@@ -400,12 +400,12 @@ export default function DashboardTopbar({ streak = 0 }: { streak?: number }) {
 
   return (
     <>
-      <header className="sticky top-0 z-30 bg-[#080b14]/90 backdrop-blur-xl border-b border-white/5 h-16 flex items-center px-4 md:px-8 gap-4">
+      <header className="sticky top-0 z-30 bg-ink/90 backdrop-blur-xl border-b border-white/5 h-16 flex items-center px-4 md:px-8 gap-4">
         {/* Search trigger button */}
         <div className="flex-1 max-w-sm">
           <button
             onClick={() => setSearchOpen(true)}
-            className="w-full relative flex items-center gap-2 bg-white/5 border border-white/5 hover:border-violet-500/20 rounded-xl pl-9 pr-4 py-2 text-sm text-slate-600 transition-colors text-left"
+            className="w-full relative flex items-center gap-2 bg-white/5 border border-white/5 hover:border-emerald-500/20 rounded-xl pl-9 pr-4 py-2 text-sm text-slate-600 transition-colors text-left"
             suppressHydrationWarning
           >
             <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-600" />
@@ -428,7 +428,7 @@ export default function DashboardTopbar({ streak = 0 }: { streak?: number }) {
               suppressHydrationWarning
             >
               <Bell size={18} className="text-slate-500" />
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-violet-500 rounded-full" />
+              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-emerald-500 rounded-full" />
             </button>
 
             {notifOpen && (

@@ -33,6 +33,14 @@ const SubscriptionSchema = new Schema({
   razorpaySubscriptionId: String,
 });
 
+const NotesEntitlementsSchema = new Schema({
+  freeSubject: { type: String, default: null },
+  freeSubjectChosenAt: Date,
+  purchasedSubjects: { type: [String], default: [] },
+  allNotesUnlocked: { type: Boolean, default: false },
+  allNotesUnlockedAt: Date,
+});
+
 const UserSchema = new Schema(
   {
     clerkId: { type: String, required: true, unique: true, index: true },
@@ -53,6 +61,7 @@ const UserSchema = new Schema(
 
     // Learning data
     subscription: { type: SubscriptionSchema, default: () => ({}) },
+    notesEntitlements: { type: NotesEntitlementsSchema, default: () => ({}) },
     weakTopics: { type: [WeakTopicSchema], default: [] },
     revisionQueue: { type: [RevisionQueueItemSchema], default: [] },
 

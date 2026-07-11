@@ -133,7 +133,7 @@ export default function UploadPage() {
                   className={cn(
                     "px-5 py-2 rounded-lg text-sm font-medium transition-all",
                     inputMode === mode
-                      ? "bg-violet-600 text-white shadow-lg shadow-violet-500/20"
+                      ? "bg-emerald-600 text-white shadow-lg shadow-emerald-500/20"
                       : "text-slate-500 hover:text-slate-300"
                   )}
                 >
@@ -148,10 +148,10 @@ export default function UploadPage() {
                 className={cn(
                   "border-2 border-dashed rounded-2xl p-12 text-center cursor-pointer transition-all duration-200",
                   isDragActive
-                    ? "border-violet-500 bg-violet-500/10"
+                    ? "border-emerald-500 bg-emerald-500/10"
                     : file
                     ? "border-emerald-500/50 bg-emerald-500/5"
-                    : "border-white/10 hover:border-violet-500/50 hover:bg-white/5"
+                    : "border-white/10 hover:border-emerald-500/50 hover:bg-white/5"
                 )}
               >
                 <input {...getInputProps()} />
@@ -173,8 +173,8 @@ export default function UploadPage() {
                   </div>
                 ) : (
                   <div className="space-y-3">
-                    <div className="w-14 h-14 rounded-2xl bg-violet-500/20 flex items-center justify-center mx-auto">
-                      <Upload size={28} className="text-violet-400" />
+                    <div className="w-14 h-14 rounded-2xl bg-emerald-500/20 flex items-center justify-center mx-auto">
+                      <Upload size={28} className="text-emerald-400" />
                     </div>
                     <div>
                       <p className="text-white font-semibold">
@@ -198,7 +198,7 @@ export default function UploadPage() {
                   placeholder="Paste your chapter notes, textbook paragraphs, or any study material here...
 
 Tip: More content = better quality questions. Aim for at least 200 words."
-                  className="w-full h-64 bg-[#0f1629] border border-white/10 rounded-2xl p-4 text-sm text-slate-300 placeholder:text-slate-700 resize-none focus:outline-none focus:border-violet-500/40 transition-colors"
+                  className="w-full h-64 bg-ink-elevated border border-white/10 rounded-2xl p-4 text-sm text-slate-300 placeholder:text-slate-700 resize-none focus:outline-none focus:border-emerald-500/40 transition-colors"
                 />
                 <span className="absolute bottom-3 right-4 text-xs text-slate-700">
                   {pastedText.length} chars
@@ -234,7 +234,7 @@ Tip: More content = better quality questions. Aim for at least 200 words."
           >
             <div className="glass-card rounded-2xl p-6 border border-white/5 space-y-5">
               <h2 className="text-white font-bold text-lg flex items-center gap-2">
-                <Sparkles size={18} className="text-violet-400" />
+                <Sparkles size={18} className="text-emerald-400" />
                 Configure your revision kit
               </h2>
 
@@ -245,7 +245,7 @@ Tip: More content = better quality questions. Aim for at least 200 words."
                   <select
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
-                    className="w-full bg-[#0f1629] border border-white/10 rounded-xl px-4 py-3 text-white text-sm appearance-none focus:outline-none focus:border-violet-500/40 transition-colors"
+                    className="w-full bg-ink-elevated border border-white/10 rounded-xl px-4 py-3 text-white text-sm appearance-none focus:outline-none focus:border-emerald-500/40 transition-colors"
                   >
                     {SUBJECTS.map((s) => (
                       <option key={s} value={s}>{s}</option>
@@ -265,7 +265,7 @@ Tip: More content = better quality questions. Aim for at least 200 words."
                   value={chapter}
                   onChange={(e) => setChapter(e.target.value)}
                   placeholder="e.g. Laws of Motion, Photosynthesis, French Revolution"
-                  className="w-full bg-[#0f1629] border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder:text-slate-700 focus:outline-none focus:border-violet-500/40 transition-colors"
+                  className="w-full bg-ink-elevated border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder:text-slate-700 focus:outline-none focus:border-emerald-500/40 transition-colors"
                 />
               </div>
 
@@ -273,7 +273,7 @@ Tip: More content = better quality questions. Aim for at least 200 words."
               <div>
                 <label className="text-slate-400 text-sm font-medium block mb-2">
                   Number of Questions
-                  <span className="ml-2 text-violet-400 font-bold">{questionCount}</span>
+                  <span className="ml-2 text-emerald-400 font-bold">{questionCount}</span>
                 </label>
                 <input
                   type="range"
@@ -282,7 +282,7 @@ Tip: More content = better quality questions. Aim for at least 200 words."
                   step={5}
                   value={questionCount}
                   onChange={(e) => setQuestionCount(Number(e.target.value))}
-                  className="w-full accent-violet-500"
+                  className="w-full accent-emerald-500"
                 />
                 <div className="flex justify-between text-xs text-slate-700 mt-1">
                   <span>5</span><span>10</span><span>15</span><span>20</span><span>25</span><span>30</span>
@@ -303,7 +303,7 @@ Tip: More content = better quality questions. Aim for at least 200 words."
                           ? d === "easy"
                             ? "bg-emerald-500/20 border-emerald-500/40 text-emerald-300"
                             : d === "medium"
-                            ? "bg-violet-500/20 border-violet-500/40 text-violet-300"
+                            ? "bg-amber-500/20 border-amber-500/40 text-amber-300"
                             : "bg-red-500/20 border-red-500/40 text-red-300"
                           : "bg-white/5 border-white/5 text-slate-500 hover:border-white/10"
                       )}
@@ -315,10 +315,10 @@ Tip: More content = better quality questions. Aim for at least 200 words."
               </div>
 
               {/* What will be generated */}
-              <div className="bg-violet-500/5 border border-violet-500/10 rounded-xl p-4">
+              <div className="bg-emerald-500/5 border border-emerald-500/10 rounded-xl p-4">
                 <p className="text-slate-400 text-xs font-medium mb-2">Will generate:</p>
                 <div className="flex flex-wrap gap-2">
-                  <span className="text-xs px-3 py-1 rounded-full bg-violet-500/15 text-violet-300 border border-violet-500/20">
+                  <span className="text-xs px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/20">
                     🧠 {questionCount} MCQ Questions
                   </span>
                   <span className="text-xs px-3 py-1 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/20">
@@ -372,16 +372,16 @@ Tip: More content = better quality questions. Aim for at least 200 words."
           >
             {/* Animated brain */}
             <div className="relative w-24 h-24 mx-auto mb-8">
-              <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-violet-600 to-blue-600 flex items-center justify-center shadow-2xl shadow-violet-500/40"
+              <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-emerald-600 to-amber-500 flex items-center justify-center shadow-2xl shadow-emerald-500/40"
                 style={{ animation: "float 2s ease-in-out infinite" }}>
                 <Brain size={44} className="text-white" />
               </div>
-              <div className="absolute -inset-2 rounded-3xl border border-violet-500/30 animate-ping" />
+              <div className="absolute -inset-2 rounded-3xl border border-emerald-500/30 animate-ping" />
             </div>
 
             <h2 className="text-white font-black text-2xl mb-2">AI is working...</h2>
             <p className="text-slate-500 text-sm mb-10">
-              Generating your personalised revision kit for <span className="text-violet-400 font-medium">{chapter}</span>
+              Generating your personalised revision kit for <span className="text-emerald-400 font-medium">{chapter}</span>
             </p>
 
             {/* Generation steps */}
@@ -398,14 +398,14 @@ Tip: More content = better quality questions. Aim for at least 200 words."
                     genStep > i
                       ? "bg-emerald-500/20 text-emerald-400"
                       : genStep === i
-                      ? "bg-violet-500/20 text-violet-400 animate-pulse"
+                      ? "bg-emerald-500/20 text-emerald-400 animate-pulse"
                       : "bg-white/5 text-slate-700"
                   )}>
                     {genStep > i ? "✓" : s.icon}
                   </div>
                   <span className={cn(
                     "text-sm transition-colors",
-                    genStep > i ? "text-slate-300" : genStep === i ? "text-violet-300" : "text-slate-700"
+                    genStep > i ? "text-slate-300" : genStep === i ? "text-emerald-300" : "text-slate-700"
                   )}>
                     {s.label}
                   </span>

@@ -2,10 +2,10 @@ import BrandLogo from "@/components/brand/BrandLogo";
 
 export default function DashboardLoading() {
   return (
-    <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#080b14]">
+    <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-ink">
       {/* Logo mark */}
       <div className="relative mb-8">
-        <div className="absolute inset-0 rounded-[1.35rem] bg-violet-500/20 animate-ping" />
+        <div className="absolute inset-0 rounded-[1.35rem] bg-emerald-500/20 animate-ping" />
         <BrandLogo href="" size="xl" showWordmark={false} />
       </div>
 
@@ -17,7 +17,7 @@ export default function DashboardLoading() {
         <div
           className="h-full rounded-full"
           style={{
-            background: "linear-gradient(90deg, #8b5cf6, #3b82f6)",
+            background: "linear-gradient(90deg, #10b981, #f59e0b)",
             animation: "sturevision-slide 1.2s ease-in-out infinite",
           }}
         />
