@@ -67,8 +67,8 @@ export default function AnalyticsPreviewSection() {
   const circumference = 2 * Math.PI * 40;
 
   return (
-    <section className="py-28 bg-[#050508] relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a12] via-[#050508] to-[#050508] pointer-events-none" />
+    <section className="py-28 bg-gradient-dark relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-b from-ink via-ink to-ink pointer-events-none" />
 
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}

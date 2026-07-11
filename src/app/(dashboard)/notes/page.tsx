@@ -110,7 +110,7 @@ export default function NotesPage() {
             <select
               value={pickedSubject}
               onChange={(e) => setPickedSubject(e.target.value)}
-              className="bg-[#0a0d1a] border border-white/10 rounded-lg px-3 py-2 text-sm text-slate-200"
+              className="bg-ink-panel border border-white/10 rounded-lg px-3 py-2 text-sm text-slate-200"
             >
               <option value="">Choose a subject…</option>
               {data.subjects.map((s) => (

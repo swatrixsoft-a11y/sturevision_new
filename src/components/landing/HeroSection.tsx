@@ -33,7 +33,7 @@ const barColors = [
 
 export default function HeroSection() {
   return (
-    <section className="relative min-h-screen flex items-center pt-20 pb-16 bg-[#050508] overflow-hidden">
+    <section className="relative min-h-screen flex items-center pt-20 pb-16 bg-gradient-dark overflow-hidden">
       {/* Grid + radial background */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -133,7 +133,7 @@ export default function HeroSection() {
                 {["A", "R", "S", "P", "M"].map((l, i) => (
                   <div
                     key={i}
-                    className="w-8 h-8 rounded-full border-2 border-[#050508] flex items-center justify-center text-xs font-bold text-white"
+                    className="w-8 h-8 rounded-full border-2 border-ink flex items-center justify-center text-xs font-bold text-white"
                     style={{ background: `hsl(${225 + i * 28}, 65%, 62%)` }}
                   >
                     {l}

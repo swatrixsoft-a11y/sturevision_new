@@ -90,7 +90,7 @@ function CreateCardModal({
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.95 }}
-        className="w-full max-w-lg bg-[#0f1629] border border-white/10 rounded-2xl shadow-2xl overflow-hidden"
+        className="w-full max-w-lg bg-ink-elevated border border-white/10 rounded-2xl shadow-2xl overflow-hidden"
       >
         <div className="flex items-center justify-between px-6 py-4 border-b border-white/5">
           <h2 className="text-base font-bold text-white">Create Flashcard</h2>
@@ -110,7 +110,7 @@ function CreateCardModal({
                 className="flex-1 bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-violet-500/40"
               >
                 {SUBJECTS.map((s) => (
-                  <option key={s} value={s} className="bg-[#0f1629]">
+                  <option key={s} value={s} className="bg-ink-elevated">
                     {s}
                   </option>
                 ))}

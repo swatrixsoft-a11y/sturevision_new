@@ -7,7 +7,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   if (!admin) redirect("/dashboard");
 
   return (
-    <div className="min-h-screen bg-ink">
+    <div className="min-h-screen bg-gradient-dark">
       <div className="border-b border-white/5 px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-6">
           <Link href="/admin/notes" className="text-white font-semibold">

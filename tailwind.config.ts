@@ -42,12 +42,14 @@ const config: Config = {
           "emerald-dark": "#059669",
           "gold-dark": "#d97706",
         },
-        // Canonical near-black-green backgrounds — replaces the old
-        // inconsistent #080b14/#0a0d1a/#0a0a12 literals scattered per-page.
+        // Canonical dark-green backgrounds — replaces the old inconsistent
+        // #080b14/#0a0d1a/#0a0a12 literals scattered per-page. Lightened
+        // from a near-black L4% to L8-16% so muted text (slate-400/500/600)
+        // keeps enough contrast to stay readable.
         ink: {
-          DEFAULT: "#070d0a",
-          panel: "#0a1310",
-          elevated: "#0e1815",
+          DEFAULT: "#0b1714",
+          panel: "#102420",
+          elevated: "#152e28",
         },
       },
       fontFamily: {
@@ -62,7 +64,7 @@ const config: Config = {
       },
       backgroundImage: {
         "gradient-brand": "linear-gradient(135deg, #10b981 0%, #f59e0b 100%)",
-        "gradient-dark": "linear-gradient(135deg, #052015 0%, #061a12 50%, #070d0a 100%)",
+        "gradient-dark": "linear-gradient(160deg, #0d1f1a 0%, #0b1714 45%, #0a1a15 100%)",
         "gradient-card": "linear-gradient(135deg, rgba(16,185,129,0.1) 0%, rgba(245,158,11,0.1) 100%)",
       },
       animation: {

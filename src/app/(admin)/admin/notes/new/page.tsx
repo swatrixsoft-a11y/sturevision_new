@@ -129,7 +129,7 @@ export default function NewNotePage() {
               setGrade(e.target.value);
               setSubject("");
             }}
-            className="w-full mt-1 bg-[#0a0d1a] border border-white/10 rounded-lg px-3 py-2 text-sm text-slate-200"
+            className="w-full mt-1 bg-ink-panel border border-white/10 rounded-lg px-3 py-2 text-sm text-slate-200"
           >
             {NOTES_GRADES.map((g) => (
               <option key={g} value={g}>
@@ -143,7 +143,7 @@ export default function NewNotePage() {
           <select
             value={board}
             onChange={(e) => setBoard(e.target.value)}
-            className="w-full mt-1 bg-[#0a0d1a] border border-white/10 rounded-lg px-3 py-2 text-sm text-slate-200"
+            className="w-full mt-1 bg-ink-panel border border-white/10 rounded-lg px-3 py-2 text-sm text-slate-200"
           >
             <option>CBSE</option>
             <option>ICSE</option>
@@ -155,7 +155,7 @@ export default function NewNotePage() {
           <select
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
-            className="w-full mt-1 bg-[#0a0d1a] border border-white/10 rounded-lg px-3 py-2 text-sm text-slate-200"
+            className="w-full mt-1 bg-ink-panel border border-white/10 rounded-lg px-3 py-2 text-sm text-slate-200"
           >
             <option value="">Choose…</option>
             {subjectsForGrade.map((s) => (
@@ -171,7 +171,7 @@ export default function NewNotePage() {
             value={chapter}
             onChange={(e) => setChapter(e.target.value)}
             placeholder="e.g. Light — Reflection and Refraction"
-            className="w-full mt-1 bg-[#0a0d1a] border border-white/10 rounded-lg px-3 py-2 text-sm text-slate-200"
+            className="w-full mt-1 bg-ink-panel border border-white/10 rounded-lg px-3 py-2 text-sm text-slate-200"
           />
         </div>
         <div className="col-span-2">
@@ -179,7 +179,7 @@ export default function NewNotePage() {
           <input
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="w-full mt-1 bg-[#0a0d1a] border border-white/10 rounded-lg px-3 py-2 text-sm text-slate-200"
+            className="w-full mt-1 bg-ink-panel border border-white/10 rounded-lg px-3 py-2 text-sm text-slate-200"
           />
         </div>
       </div>
@@ -239,7 +239,7 @@ export default function NewNotePage() {
                 value={aiContent}
                 onChange={(e) => setAiContent(e.target.value)}
                 rows={16}
-                className="w-full bg-[#0a0d1a] border border-white/10 rounded-lg px-3 py-2 text-sm text-slate-200 font-mono"
+                className="w-full bg-ink-panel border border-white/10 rounded-lg px-3 py-2 text-sm text-slate-200 font-mono"
               />
               <button
                 onClick={handleSaveAi}

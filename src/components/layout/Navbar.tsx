@@ -83,7 +83,7 @@ export default function Navbar() {
         </div>
 
         {mobileOpen && (
-          <div className="md:hidden py-4 border-t border-white/5 bg-ink">
+          <div className="md:hidden py-4 border-t border-white/5 bg-gradient-dark">
             {navLinks.map((link) => (
               <Link
                 key={link.href}

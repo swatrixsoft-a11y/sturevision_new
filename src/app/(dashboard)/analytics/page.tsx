@@ -23,7 +23,7 @@ interface AnalyticsData {
 const CustomTooltip = ({ active, payload, label }: any) => {
   if (!active || !payload?.length) return null;
   return (
-    <div className="bg-[#0f1629] border border-white/10 rounded-xl p-3 shadow-xl">
+    <div className="bg-ink-elevated border border-white/10 rounded-xl p-3 shadow-xl">
       <p className="text-slate-400 text-xs mb-1">{label}</p>
       {payload.map((p: any) => (
         <p key={p.name} className="text-white font-bold text-sm">
@@ -227,7 +227,7 @@ export default function AnalyticsPage() {
                     <PolarGrid stroke="rgba(255,255,255,0.08)" />
                     <PolarAngleAxis dataKey="subject" tick={{ fill: "#6b7280", fontSize: 11 }} />
                     <Radar name="Accuracy" dataKey="A" stroke="#8b5cf6" fill="#8b5cf6" fillOpacity={0.15} strokeWidth={2} />
-                    <Tooltip contentStyle={{ background: "#0f1629", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "12px" }} />
+                    <Tooltip contentStyle={{ background: "#152e28", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "12px" }} />
                   </RadarChart>
                 </ResponsiveContainer>
               )}

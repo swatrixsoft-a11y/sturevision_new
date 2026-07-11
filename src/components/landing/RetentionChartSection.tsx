@@ -50,7 +50,7 @@ function CustomTooltip({
 
 export default function RetentionChartSection() {
   return (
-    <section className="py-28 bg-[#050508] relative overflow-hidden">
+    <section className="py-28 bg-gradient-dark relative overflow-hidden">
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-indigo-600/5 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -211,7 +211,7 @@ function FlashcardPicker({
   );
 
   return (
-    <div className="absolute bottom-full left-0 mb-2 w-80 bg-[#0f1629] border border-white/10 rounded-2xl shadow-2xl z-50 overflow-hidden">
+    <div className="absolute bottom-full left-0 mb-2 w-80 bg-ink-elevated border border-white/10 rounded-2xl shadow-2xl z-50 overflow-hidden">
       <div className="flex items-center justify-between p-3 border-b border-white/5">
         <span className="text-sm font-semibold text-slate-300">Share a Flashcard</span>
         <button onClick={onClose} className="text-slate-500 hover:text-slate-300">
@@ -316,11 +316,11 @@ export default function ChatPage() {
   });
 
   return (
-    <div className="flex h-[calc(100vh-64px)] overflow-hidden bg-[#080b14]">
+    <div className="flex h-[calc(100vh-64px)] overflow-hidden bg-gradient-dark">
       {/* ── Room list ──────────────────────────────────────────────────────── */}
       <aside
         className={cn(
-          "flex-shrink-0 w-64 border-r border-white/5 flex flex-col bg-[#0a0d1a] transition-all",
+          "flex-shrink-0 w-64 border-r border-white/5 flex flex-col bg-ink-panel transition-all",
           "md:flex",
           showRoomList ? "flex" : "hidden"
         )}
@@ -367,7 +367,7 @@ export default function ChatPage() {
       {/* ── Chat area ──────────────────────────────────────────────────────── */}
       <div className={cn("flex-1 flex flex-col min-w-0", !showRoomList ? "flex" : "hidden md:flex")}>
         {/* Header */}
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-white/5 bg-[#0a0d1a]/80 backdrop-blur">
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-white/5 bg-ink-panel/80 backdrop-blur">
           {/* Mobile back */}
           <button
             onClick={() => setShowRoomList(true)}
@@ -429,7 +429,7 @@ export default function ChatPage() {
         </div>
 
         {/* Input bar */}
-        <div className="p-3 border-t border-white/5 bg-[#0a0d1a]/80">
+        <div className="p-3 border-t border-white/5 bg-ink-panel/80">
           {/* Note mode toggle */}
           {messageType === "note" && (
             <div className="flex items-center gap-2 mb-2 px-1">

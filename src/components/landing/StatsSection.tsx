@@ -79,7 +79,7 @@ const stats = [
 
 export default function StatsSection() {
   return (
-    <section className="py-20 bg-[#050508]">
+    <section className="py-20 bg-gradient-dark">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent mb-20" />
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">

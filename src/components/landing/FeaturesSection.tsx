@@ -73,8 +73,8 @@ const features = [
 
 export default function FeaturesSection() {
   return (
-    <section id="features" className="py-28 bg-[#0a0a12] relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-[#050508] via-[#0a0a12] to-[#050508] pointer-events-none" />
+    <section id="features" className="py-28 bg-gradient-dark relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-b from-ink via-ink to-ink pointer-events-none" />
       {/* Subtle grid */}
       <div
         className="absolute inset-0 pointer-events-none opacity-30"

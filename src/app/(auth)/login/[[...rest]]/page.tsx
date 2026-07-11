@@ -3,7 +3,7 @@ import BrandLogo from "@/components/brand/BrandLogo";
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen bg-ink flex items-center justify-center relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-dark flex items-center justify-center relative overflow-hidden">
       <div className="absolute top-1/4 left-1/4 w-80 h-80 bg-emerald-600/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
 

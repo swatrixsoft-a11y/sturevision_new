@@ -188,7 +188,7 @@ export default function SettingsPage() {
                         onChange={(e) => setGrade(e.target.value)}
                         className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-white text-sm focus:outline-none focus:border-violet-500/40"
                       >
-                        {GRADES.map((g) => <option key={g} value={g} className="bg-[#0f1629]">Class {g}</option>)}
+                        {GRADES.map((g) => <option key={g} value={g} className="bg-ink-elevated">Class {g}</option>)}
                       </select>
                     </div>
                     <div>
@@ -198,7 +198,7 @@ export default function SettingsPage() {
                         onChange={(e) => setBoard(e.target.value)}
                         className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-white text-sm focus:outline-none focus:border-violet-500/40"
                       >
-                        {["CBSE", "ICSE", "STATE"].map((b) => <option key={b} value={b} className="bg-[#0f1629]">{b}</option>)}
+                        {["CBSE", "ICSE", "STATE"].map((b) => <option key={b} value={b} className="bg-ink-elevated">{b}</option>)}
                       </select>
                     </div>
                   </div>

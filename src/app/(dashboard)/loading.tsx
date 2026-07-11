@@ -2,7 +2,7 @@ import BrandLogo from "@/components/brand/BrandLogo";
 
 export default function DashboardLoading() {
   return (
-    <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-ink">
+    <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-gradient-dark">
       {/* Logo mark */}
       <div className="relative mb-8">
         <div className="absolute inset-0 rounded-[1.35rem] bg-emerald-500/20 animate-ping" />
