@@ -6,7 +6,7 @@ import { ArrowRight, Sparkles } from "lucide-react";
 
 export default function CTASection() {
   return (
-    <section className="py-28 bg-gradient-dark relative overflow-hidden">
+    <section className="py-28 bg-gradient-light relative overflow-hidden">
       {/* Background glow */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-indigo-600/10 rounded-full blur-[100px]" />
@@ -20,8 +20,8 @@ export default function CTASection() {
           className="relative bg-gradient-to-br from-indigo-600/90 to-violet-700/90 rounded-3xl p-12 lg:p-16 overflow-hidden border border-indigo-500/30 shadow-2xl shadow-indigo-600/20"
         >
           {/* Background circles */}
-          <div className="absolute top-0 right-0 w-80 h-80 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-60 h-60 bg-white/5 rounded-full translate-y-1/2 -translate-x-1/2 pointer-events-none" />
+          <div className="absolute top-0 right-0 w-80 h-80 bg-black/5 rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none" />
+          <div className="absolute bottom-0 left-0 w-60 h-60 bg-black/5 rounded-full translate-y-1/2 -translate-x-1/2 pointer-events-none" />
           {/* Grid on card */}
           <div
             className="absolute inset-0 pointer-events-none opacity-20"
@@ -35,7 +35,7 @@ export default function CTASection() {
           />
 
           <div className="relative">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/15 text-indigo-200 text-sm font-semibold mb-6">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/10 border border-black/15 text-indigo-200 text-sm font-semibold mb-6">
               <Sparkles size={14} />
               Free plan — no credit card needed
             </div>

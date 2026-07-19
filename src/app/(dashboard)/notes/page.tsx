@@ -84,7 +84,7 @@ export default function NotesPage() {
   if (loading || !data) {
     return (
       <div className="flex items-center justify-center py-24">
-        <Loader2 className="animate-spin text-violet-400" size={28} />
+        <Loader2 className="animate-spin text-violet-600" size={28} />
       </div>
     );
   }
@@ -94,7 +94,7 @@ export default function NotesPage() {
   return (
     <div className="max-w-5xl mx-auto space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-white">Notes</h1>
+        <h1 className="text-2xl font-bold text-slate-900">Notes</h1>
         <p className="text-slate-500 text-sm mt-1">
           Study notes for every subject, classes 1–12.
         </p>
@@ -102,7 +102,7 @@ export default function NotesPage() {
 
       {showFreePicker && (
         <div className="rounded-2xl border border-violet-500/20 bg-violet-600/10 p-5">
-          <div className="flex items-center gap-2 text-violet-300 font-medium mb-3">
+          <div className="flex items-center gap-2 text-violet-500 font-medium mb-3">
             <Sparkles size={18} />
             Pick one subject to unlock for free
           </div>
@@ -110,7 +110,7 @@ export default function NotesPage() {
             <select
               value={pickedSubject}
               onChange={(e) => setPickedSubject(e.target.value)}
-              className="bg-ink-panel border border-white/10 rounded-lg px-3 py-2 text-sm text-slate-200"
+              className="bg-paper-panel border border-black/10 rounded-lg px-3 py-2 text-sm text-slate-800"
             >
               <option value="">Choose a subject…</option>
               {data.subjects.map((s) => (
@@ -133,7 +133,7 @@ export default function NotesPage() {
       {!data.allNotesUnlocked && (
         <div className="rounded-2xl border border-amber-500/20 bg-amber-500/10 p-5 flex items-center justify-between flex-wrap gap-3">
           <div>
-            <p className="text-amber-300 font-medium">Unlock every subject, every class</p>
+            <p className="text-amber-500 font-medium">Unlock every subject, every class</p>
             <p className="text-slate-500 text-sm">One-time payment, lifetime access.</p>
           </div>
           <button
@@ -150,19 +150,19 @@ export default function NotesPage() {
         {data.subjects.map(({ subject, locked }) => (
           <div
             key={subject}
-            className="rounded-2xl border border-white/5 bg-white/[0.02] p-4 flex flex-col gap-3"
+            className="rounded-2xl border border-black/5 bg-black/[0.02] p-4 flex flex-col gap-3"
           >
             <div className="flex items-center justify-between">
-              <BookOpen size={20} className="text-violet-400" />
-              {locked && <Lock size={16} className="text-slate-600" />}
+              <BookOpen size={20} className="text-violet-600" />
+              {locked && <Lock size={16} className="text-slate-500" />}
             </div>
-            <p className="text-slate-200 font-medium text-sm">{subject}</p>
+            <p className="text-slate-800 font-medium text-sm">{subject}</p>
 
             {locked ? (
               <button
                 onClick={() => buySubject(subject)}
                 disabled={payLoading}
-                className="mt-auto px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-medium disabled:opacity-50"
+                className="mt-auto px-3 py-1.5 rounded-lg bg-black/5 hover:bg-black/10 text-slate-700 text-xs font-medium disabled:opacity-50"
               >
                 Unlock — ₹99
               </button>
@@ -170,7 +170,7 @@ export default function NotesPage() {
               <Link
                 href={`/notes/${encodeURIComponent(subject)}`}
                 className={cn(
-                  "mt-auto px-3 py-1.5 rounded-lg bg-violet-600/20 border border-violet-500/20 text-violet-300 text-xs font-medium text-center"
+                  "mt-auto px-3 py-1.5 rounded-lg bg-violet-600/20 border border-violet-500/20 text-violet-500 text-xs font-medium text-center"
                 )}
               >
                 View notes

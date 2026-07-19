@@ -2,7 +2,7 @@ import BrandLogo from "@/components/brand/BrandLogo";
 
 export default function DashboardLoading() {
   return (
-    <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-gradient-dark">
+    <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-gradient-light">
       {/* Logo mark */}
       <div className="relative mb-8">
         <div className="absolute inset-0 rounded-[1.35rem] bg-emerald-500/20 animate-ping" />
@@ -13,7 +13,7 @@ export default function DashboardLoading() {
       <BrandLogo href="" size="md" className="mb-6" />
 
       {/* Animated bar */}
-      <div className="w-48 h-1 bg-white/5 rounded-full overflow-hidden">
+      <div className="w-48 h-1 bg-black/5 rounded-full overflow-hidden">
         <div
           className="h-full rounded-full"
           style={{
@@ -23,7 +23,7 @@ export default function DashboardLoading() {
         />
       </div>
 
-      <p className="text-slate-600 text-sm mt-4 font-medium">Loading…</p>
+      <p className="text-slate-500 text-sm mt-4 font-medium">Loading…</p>
 
       <style>{`
         @keyframes sturevision-slide {

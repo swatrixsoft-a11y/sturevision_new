@@ -44,7 +44,7 @@ const stats = [
     suffix: "+",
     label: "Students in beta",
     sub: "Growing every week",
-    accent: "text-indigo-400",
+    accent: "text-indigo-600",
     border: "border-indigo-500/15",
     bg: "bg-indigo-500/5",
   },
@@ -53,7 +53,7 @@ const stats = [
     suffix: "K+",
     label: "Questions generated",
     sub: "Across all subjects",
-    accent: "text-violet-400",
+    accent: "text-violet-600",
     border: "border-violet-500/15",
     bg: "bg-violet-500/5",
   },
@@ -62,7 +62,7 @@ const stats = [
     suffix: "%",
     label: "Avg score improvement",
     sub: "In first 2 weeks",
-    accent: "text-emerald-400",
+    accent: "text-emerald-600",
     border: "border-emerald-500/15",
     bg: "bg-emerald-500/5",
   },
@@ -71,7 +71,7 @@ const stats = [
     suffix: "%",
     label: "Retention with SR",
     sub: "vs 7% without revision",
-    accent: "text-cyan-400",
+    accent: "text-cyan-600",
     border: "border-cyan-500/15",
     bg: "bg-cyan-500/5",
   },
@@ -79,7 +79,7 @@ const stats = [
 
 export default function StatsSection() {
   return (
-    <section className="py-20 bg-gradient-dark">
+    <section className="py-20 bg-gradient-light">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent mb-20" />
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
@@ -95,8 +95,8 @@ export default function StatsSection() {
               <div className={`text-4xl font-black ${s.accent} mb-1`}>
                 <Counter end={s.end} suffix={s.suffix} />
               </div>
-              <div className="text-white font-semibold text-sm mb-1">{s.label}</div>
-              <div className="text-slate-600 text-xs">{s.sub}</div>
+              <div className="text-slate-900 font-semibold text-sm mb-1">{s.label}</div>
+              <div className="text-slate-500 text-xs">{s.sub}</div>
             </motion.div>
           ))}
         </div>

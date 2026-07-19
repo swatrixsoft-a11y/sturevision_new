@@ -106,7 +106,7 @@ export default function UploadPage() {
     <div className="max-w-3xl mx-auto space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-2xl md:text-3xl font-black text-white mb-1">
+        <h1 className="text-2xl md:text-3xl font-black text-slate-900 mb-1">
           Upload & Generate
         </h1>
         <p className="text-slate-500">
@@ -125,7 +125,7 @@ export default function UploadPage() {
             className="space-y-4"
           >
             {/* Input mode toggle */}
-            <div className="flex gap-2 p-1 bg-white/5 rounded-xl border border-white/5 w-fit">
+            <div className="flex gap-2 p-1 bg-black/5 rounded-xl border border-black/5 w-fit">
               {(["file", "text"] as const).map((mode) => (
                 <button
                   key={mode}
@@ -134,7 +134,7 @@ export default function UploadPage() {
                     "px-5 py-2 rounded-lg text-sm font-medium transition-all",
                     inputMode === mode
                       ? "bg-emerald-600 text-white shadow-lg shadow-emerald-500/20"
-                      : "text-slate-500 hover:text-slate-300"
+                      : "text-slate-500 hover:text-slate-700"
                   )}
                 >
                   {mode === "file" ? "📄 Upload PDF" : "📝 Paste Text"}
@@ -151,22 +151,22 @@ export default function UploadPage() {
                     ? "border-emerald-500 bg-emerald-500/10"
                     : file
                     ? "border-emerald-500/50 bg-emerald-500/5"
-                    : "border-white/10 hover:border-emerald-500/50 hover:bg-white/5"
+                    : "border-black/10 hover:border-emerald-500/50 hover:bg-black/5"
                 )}
               >
                 <input {...getInputProps()} />
                 {file ? (
                   <div className="space-y-3">
                     <div className="w-14 h-14 rounded-2xl bg-emerald-500/20 flex items-center justify-center mx-auto">
-                      <CheckCircle size={28} className="text-emerald-400" />
+                      <CheckCircle size={28} className="text-emerald-600" />
                     </div>
                     <div>
-                      <p className="text-white font-semibold">{file.name}</p>
+                      <p className="text-slate-900 font-semibold">{file.name}</p>
                       <p className="text-slate-500 text-sm">{(file.size / 1024).toFixed(0)} KB</p>
                     </div>
                     <button
                       onClick={(e) => { e.stopPropagation(); setFile(null); }}
-                      className="text-slate-500 hover:text-red-400 text-xs flex items-center gap-1 mx-auto transition-colors"
+                      className="text-slate-500 hover:text-red-600 text-xs flex items-center gap-1 mx-auto transition-colors"
                     >
                       <X size={12} /> Remove file
                     </button>
@@ -174,17 +174,17 @@ export default function UploadPage() {
                 ) : (
                   <div className="space-y-3">
                     <div className="w-14 h-14 rounded-2xl bg-emerald-500/20 flex items-center justify-center mx-auto">
-                      <Upload size={28} className="text-emerald-400" />
+                      <Upload size={28} className="text-emerald-600" />
                     </div>
                     <div>
-                      <p className="text-white font-semibold">
+                      <p className="text-slate-900 font-semibold">
                         {isDragActive ? "Drop it here!" : "Drag & drop your notes"}
                       </p>
                       <p className="text-slate-500 text-sm mt-1">
                         PDF or TXT • Max 10MB
                       </p>
                     </div>
-                    <button className="px-5 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 text-sm hover:bg-white/10 transition-colors">
+                    <button className="px-5 py-2 rounded-xl bg-black/5 border border-black/10 text-slate-700 text-sm hover:bg-black/10 transition-colors">
                       Browse files
                     </button>
                   </div>
@@ -198,9 +198,9 @@ export default function UploadPage() {
                   placeholder="Paste your chapter notes, textbook paragraphs, or any study material here...
 
 Tip: More content = better quality questions. Aim for at least 200 words."
-                  className="w-full h-64 bg-ink-elevated border border-white/10 rounded-2xl p-4 text-sm text-slate-300 placeholder:text-slate-700 resize-none focus:outline-none focus:border-emerald-500/40 transition-colors"
+                  className="w-full h-64 bg-paper-elevated border border-black/10 rounded-2xl p-4 text-sm text-slate-700 placeholder:text-slate-600 resize-none focus:outline-none focus:border-emerald-500/40 transition-colors"
                 />
-                <span className="absolute bottom-3 right-4 text-xs text-slate-700">
+                <span className="absolute bottom-3 right-4 text-xs text-slate-400">
                   {pastedText.length} chars
                 </span>
               </div>
@@ -212,10 +212,10 @@ Tip: More content = better quality questions. Aim for at least 200 words."
               whileHover={hasContent ? { scale: 1.01 } : {}}
               whileTap={hasContent ? { scale: 0.99 } : {}}
               className={cn(
-                "w-full py-4 rounded-2xl font-bold text-white transition-all text-base",
+                "w-full py-4 rounded-2xl font-bold text-slate-900 transition-all text-base",
                 hasContent
                   ? "btn-brand"
-                  : "bg-white/5 border border-white/5 text-slate-700 cursor-not-allowed"
+                  : "bg-black/5 border border-black/5 text-slate-400 cursor-not-allowed"
               )}
             >
               Continue →
@@ -232,20 +232,20 @@ Tip: More content = better quality questions. Aim for at least 200 words."
             exit={{ opacity: 0, y: -20 }}
             className="space-y-5"
           >
-            <div className="glass-card rounded-2xl p-6 border border-white/5 space-y-5">
-              <h2 className="text-white font-bold text-lg flex items-center gap-2">
-                <Sparkles size={18} className="text-emerald-400" />
+            <div className="glass-card rounded-2xl p-6 border border-black/5 space-y-5">
+              <h2 className="text-slate-900 font-bold text-lg flex items-center gap-2">
+                <Sparkles size={18} className="text-emerald-600" />
                 Configure your revision kit
               </h2>
 
               {/* Subject */}
               <div>
-                <label className="text-slate-400 text-sm font-medium block mb-2">Subject</label>
+                <label className="text-slate-600 text-sm font-medium block mb-2">Subject</label>
                 <div className="relative">
                   <select
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
-                    className="w-full bg-ink-elevated border border-white/10 rounded-xl px-4 py-3 text-white text-sm appearance-none focus:outline-none focus:border-emerald-500/40 transition-colors"
+                    className="w-full bg-paper-elevated border border-black/10 rounded-xl px-4 py-3 text-slate-900 text-sm appearance-none focus:outline-none focus:border-emerald-500/40 transition-colors"
                   >
                     {SUBJECTS.map((s) => (
                       <option key={s} value={s}>{s}</option>
@@ -257,23 +257,23 @@ Tip: More content = better quality questions. Aim for at least 200 words."
 
               {/* Chapter */}
               <div>
-                <label className="text-slate-400 text-sm font-medium block mb-2">
-                  Chapter / Topic Name <span className="text-red-400">*</span>
+                <label className="text-slate-600 text-sm font-medium block mb-2">
+                  Chapter / Topic Name <span className="text-red-600">*</span>
                 </label>
                 <input
                   type="text"
                   value={chapter}
                   onChange={(e) => setChapter(e.target.value)}
                   placeholder="e.g. Laws of Motion, Photosynthesis, French Revolution"
-                  className="w-full bg-ink-elevated border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder:text-slate-700 focus:outline-none focus:border-emerald-500/40 transition-colors"
+                  className="w-full bg-paper-elevated border border-black/10 rounded-xl px-4 py-3 text-slate-900 text-sm placeholder:text-slate-600 focus:outline-none focus:border-emerald-500/40 transition-colors"
                 />
               </div>
 
               {/* Question count */}
               <div>
-                <label className="text-slate-400 text-sm font-medium block mb-2">
+                <label className="text-slate-600 text-sm font-medium block mb-2">
                   Number of Questions
-                  <span className="ml-2 text-emerald-400 font-bold">{questionCount}</span>
+                  <span className="ml-2 text-emerald-600 font-bold">{questionCount}</span>
                 </label>
                 <input
                   type="range"
@@ -284,14 +284,14 @@ Tip: More content = better quality questions. Aim for at least 200 words."
                   onChange={(e) => setQuestionCount(Number(e.target.value))}
                   className="w-full accent-emerald-500"
                 />
-                <div className="flex justify-between text-xs text-slate-700 mt-1">
+                <div className="flex justify-between text-xs text-slate-400 mt-1">
                   <span>5</span><span>10</span><span>15</span><span>20</span><span>25</span><span>30</span>
                 </div>
               </div>
 
               {/* Difficulty */}
               <div>
-                <label className="text-slate-400 text-sm font-medium block mb-2">Difficulty</label>
+                <label className="text-slate-600 text-sm font-medium block mb-2">Difficulty</label>
                 <div className="flex gap-3">
                   {(["easy", "medium", "hard"] as const).map((d) => (
                     <button
@@ -301,11 +301,11 @@ Tip: More content = better quality questions. Aim for at least 200 words."
                         "flex-1 py-2.5 rounded-xl text-sm font-semibold capitalize transition-all border",
                         difficulty === d
                           ? d === "easy"
-                            ? "bg-emerald-500/20 border-emerald-500/40 text-emerald-300"
+                            ? "bg-emerald-500/20 border-emerald-500/40 text-emerald-500"
                             : d === "medium"
-                            ? "bg-amber-500/20 border-amber-500/40 text-amber-300"
-                            : "bg-red-500/20 border-red-500/40 text-red-300"
-                          : "bg-white/5 border-white/5 text-slate-500 hover:border-white/10"
+                            ? "bg-amber-500/20 border-amber-500/40 text-amber-500"
+                            : "bg-red-500/20 border-red-500/40 text-red-500"
+                          : "bg-black/5 border-black/5 text-slate-500 hover:border-black/10"
                       )}
                     >
                       {d === "easy" ? "😊 Easy" : d === "medium" ? "🧠 Medium" : "🔥 Hard"}
@@ -316,15 +316,15 @@ Tip: More content = better quality questions. Aim for at least 200 words."
 
               {/* What will be generated */}
               <div className="bg-emerald-500/5 border border-emerald-500/10 rounded-xl p-4">
-                <p className="text-slate-400 text-xs font-medium mb-2">Will generate:</p>
+                <p className="text-slate-600 text-xs font-medium mb-2">Will generate:</p>
                 <div className="flex flex-wrap gap-2">
-                  <span className="text-xs px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/20">
+                  <span className="text-xs px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-500 border border-cyan-500/20">
                     🧠 {questionCount} MCQ Questions
                   </span>
-                  <span className="text-xs px-3 py-1 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/20">
+                  <span className="text-xs px-3 py-1 rounded-full bg-blue-500/15 text-blue-500 border border-blue-500/20">
                     🃏 ~15 Flashcards
                   </span>
-                  <span className="text-xs px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/20">
+                  <span className="text-xs px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-500 border border-emerald-500/20">
                     📅 Revision Schedule
                   </span>
                 </div>
@@ -332,7 +332,7 @@ Tip: More content = better quality questions. Aim for at least 200 words."
             </div>
 
             {error && (
-              <div className="flex items-center gap-3 p-4 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-sm">
+              <div className="flex items-center gap-3 p-4 bg-red-500/10 border border-red-500/20 rounded-xl text-red-600 text-sm">
                 <AlertCircle size={18} className="flex-shrink-0" />
                 {error}
               </div>
@@ -341,7 +341,7 @@ Tip: More content = better quality questions. Aim for at least 200 words."
             <div className="flex gap-3">
               <button
                 onClick={() => setStep("upload")}
-                className="px-6 py-3.5 rounded-2xl border border-white/10 text-slate-400 hover:text-white hover:border-white/20 transition-all text-sm font-medium"
+                className="px-6 py-3.5 rounded-2xl border border-black/10 text-slate-600 hover:text-slate-900 hover:border-black/20 transition-all text-sm font-medium"
               >
                 ← Back
               </button>
@@ -351,8 +351,8 @@ Tip: More content = better quality questions. Aim for at least 200 words."
                 whileHover={chapter.trim() ? { scale: 1.01 } : {}}
                 whileTap={chapter.trim() ? { scale: 0.99 } : {}}
                 className={cn(
-                  "flex-1 py-3.5 rounded-2xl font-bold text-white text-sm transition-all flex items-center justify-center gap-2",
-                  chapter.trim() ? "btn-brand" : "bg-white/5 text-slate-700 cursor-not-allowed"
+                  "flex-1 py-3.5 rounded-2xl font-bold text-slate-900 text-sm transition-all flex items-center justify-center gap-2",
+                  chapter.trim() ? "btn-brand" : "bg-black/5 text-slate-400 cursor-not-allowed"
                 )}
               >
                 <Sparkles size={18} />
@@ -368,20 +368,20 @@ Tip: More content = better quality questions. Aim for at least 200 words."
             key="generating"
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="glass-card rounded-2xl p-12 border border-white/5 text-center"
+            className="glass-card rounded-2xl p-12 border border-black/5 text-center"
           >
             {/* Animated brain */}
             <div className="relative w-24 h-24 mx-auto mb-8">
               <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-emerald-600 to-amber-500 flex items-center justify-center shadow-2xl shadow-emerald-500/40"
                 style={{ animation: "float 2s ease-in-out infinite" }}>
-                <Brain size={44} className="text-white" />
+                <Brain size={44} className="text-slate-900" />
               </div>
               <div className="absolute -inset-2 rounded-3xl border border-emerald-500/30 animate-ping" />
             </div>
 
-            <h2 className="text-white font-black text-2xl mb-2">AI is working...</h2>
+            <h2 className="text-slate-900 font-black text-2xl mb-2">AI is working...</h2>
             <p className="text-slate-500 text-sm mb-10">
-              Generating your personalised revision kit for <span className="text-emerald-400 font-medium">{chapter}</span>
+              Generating your personalised revision kit for <span className="text-emerald-600 font-medium">{chapter}</span>
             </p>
 
             {/* Generation steps */}
@@ -396,16 +396,16 @@ Tip: More content = better quality questions. Aim for at least 200 words."
                   <div className={cn(
                     "w-6 h-6 rounded-full flex items-center justify-center text-xs flex-shrink-0 transition-all duration-300",
                     genStep > i
-                      ? "bg-emerald-500/20 text-emerald-400"
+                      ? "bg-emerald-500/20 text-emerald-600"
                       : genStep === i
-                      ? "bg-emerald-500/20 text-emerald-400 animate-pulse"
-                      : "bg-white/5 text-slate-700"
+                      ? "bg-emerald-500/20 text-emerald-600 animate-pulse"
+                      : "bg-black/5 text-slate-400"
                   )}>
                     {genStep > i ? "✓" : s.icon}
                   </div>
                   <span className={cn(
                     "text-sm transition-colors",
-                    genStep > i ? "text-slate-300" : genStep === i ? "text-emerald-300" : "text-slate-700"
+                    genStep > i ? "text-slate-700" : genStep === i ? "text-emerald-500" : "text-slate-400"
                   )}>
                     {s.label}
                   </span>
@@ -415,7 +415,7 @@ Tip: More content = better quality questions. Aim for at least 200 words."
 
             {/* Progress bar */}
             <div className="mt-8 max-w-xs mx-auto">
-              <div className="h-1.5 bg-white/5 rounded-full overflow-hidden">
+              <div className="h-1.5 bg-black/5 rounded-full overflow-hidden">
                 <motion.div
                   className="h-full rounded-full"
                   style={{ background: "linear-gradient(90deg, #8b5cf6, #3b82f6)" }}
@@ -440,9 +440,9 @@ Tip: More content = better quality questions. Aim for at least 200 words."
             <div className="glass-card rounded-2xl p-8 border border-emerald-500/20 text-center"
               style={{ background: "linear-gradient(135deg, rgba(16,185,129,0.08), rgba(59,130,246,0.05))" }}>
               <div className="text-5xl mb-4">🎉</div>
-              <h2 className="text-white font-black text-2xl mb-2">Revision kit ready!</h2>
-              <p className="text-slate-400 text-sm">
-                Your AI has generated everything you need to master <span className="text-white font-medium">{chapter}</span>
+              <h2 className="text-slate-900 font-black text-2xl mb-2">Revision kit ready!</h2>
+              <p className="text-slate-600 text-sm">
+                Your AI has generated everything you need to master <span className="text-slate-900 font-medium">{chapter}</span>
               </p>
             </div>
 
@@ -456,10 +456,10 @@ Tip: More content = better quality questions. Aim for at least 200 words."
                 <a
                   key={item.label}
                   href={item.href}
-                  className="glass-card rounded-xl p-4 text-center border border-white/5 hover:border-white/10 transition-all group"
+                  className="glass-card rounded-xl p-4 text-center border border-black/5 hover:border-black/10 transition-all group"
                 >
                   <div className="text-2xl mb-2">{item.icon}</div>
-                  <div className="text-2xl font-black text-white mb-1">{item.value}</div>
+                  <div className="text-2xl font-black text-slate-900 mb-1">{item.value}</div>
                   <div className="text-slate-500 text-xs">{item.label}</div>
                 </a>
               ))}
@@ -477,12 +477,12 @@ Tip: More content = better quality questions. Aim for at least 200 words."
             </motion.a>
 
             <div className="flex gap-3">
-              <a href="/flashcards" className="flex-1 py-3.5 rounded-2xl border border-white/10 text-slate-300 text-sm font-medium text-center hover:border-white/20 hover:bg-white/5 transition-all flex items-center justify-center gap-2">
+              <a href="/flashcards" className="flex-1 py-3.5 rounded-2xl border border-black/10 text-slate-700 text-sm font-medium text-center hover:border-black/20 hover:bg-black/5 transition-all flex items-center justify-center gap-2">
                 <CreditCard size={16} /> View Flashcards
               </a>
               <button
                 onClick={() => { setStep("upload"); setFile(null); setPastedText(""); setChapter(""); setResult(null); }}
-                className="flex-1 py-3.5 rounded-2xl border border-white/10 text-slate-300 text-sm font-medium hover:border-white/20 hover:bg-white/5 transition-all flex items-center justify-center gap-2"
+                className="flex-1 py-3.5 rounded-2xl border border-black/10 text-slate-700 text-sm font-medium hover:border-black/20 hover:bg-black/5 transition-all flex items-center justify-center gap-2"
               >
                 <Upload size={16} /> Upload Another
               </button>

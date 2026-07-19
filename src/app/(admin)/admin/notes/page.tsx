@@ -58,7 +58,7 @@ export default function AdminNotesPage() {
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-xl font-bold text-white">Notes</h1>
+        <h1 className="text-xl font-bold text-slate-900">Notes</h1>
         <Link
           href="/admin/notes/new"
           className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-violet-600 text-white text-sm font-medium"
@@ -69,14 +69,14 @@ export default function AdminNotesPage() {
 
       {loading ? (
         <div className="flex items-center justify-center py-24">
-          <Loader2 className="animate-spin text-violet-400" size={28} />
+          <Loader2 className="animate-spin text-violet-600" size={28} />
         </div>
       ) : notes.length === 0 ? (
         <p className="text-slate-500 text-sm text-center py-12">No notes yet.</p>
       ) : (
-        <div className="rounded-2xl border border-white/5 overflow-hidden">
+        <div className="rounded-2xl border border-black/5 overflow-hidden">
           <table className="w-full text-sm">
-            <thead className="bg-white/[0.02] text-slate-500 text-xs uppercase">
+            <thead className="bg-black/[0.02] text-slate-500 text-xs uppercase">
               <tr>
                 <th className="text-left px-4 py-3">Title</th>
                 <th className="text-left px-4 py-3">Class</th>
@@ -88,11 +88,11 @@ export default function AdminNotesPage() {
             </thead>
             <tbody>
               {notes.map((note) => (
-                <tr key={note._id} className="border-t border-white/5">
-                  <td className="px-4 py-3 text-slate-200">{note.title}</td>
-                  <td className="px-4 py-3 text-slate-400">{note.grade}</td>
-                  <td className="px-4 py-3 text-slate-400">{note.subject}</td>
-                  <td className="px-4 py-3 text-slate-400">
+                <tr key={note._id} className="border-t border-black/5">
+                  <td className="px-4 py-3 text-slate-800">{note.title}</td>
+                  <td className="px-4 py-3 text-slate-600">{note.grade}</td>
+                  <td className="px-4 py-3 text-slate-600">{note.subject}</td>
+                  <td className="px-4 py-3 text-slate-600">
                     {note.type === "pdf" ? (
                       <span className="inline-flex items-center gap-1">
                         <FileText size={14} /> PDF
@@ -107,7 +107,7 @@ export default function AdminNotesPage() {
                     <span
                       className={
                         note.status === "published"
-                          ? "text-emerald-400"
+                          ? "text-emerald-600"
                           : "text-slate-500"
                       }
                     >
@@ -118,14 +118,14 @@ export default function AdminNotesPage() {
                     <div className="flex items-center justify-end gap-2">
                       <button
                         onClick={() => toggleStatus(note)}
-                        className="p-1.5 rounded-lg hover:bg-white/5 text-slate-400"
+                        className="p-1.5 rounded-lg hover:bg-black/5 text-slate-600"
                         title={note.status === "published" ? "Unpublish" : "Publish"}
                       >
                         {note.status === "published" ? <EyeOff size={16} /> : <Eye size={16} />}
                       </button>
                       <button
                         onClick={() => remove(note)}
-                        className="p-1.5 rounded-lg hover:bg-red-500/10 text-red-400"
+                        className="p-1.5 rounded-lg hover:bg-red-500/10 text-red-600"
                         title="Delete"
                       >
                         <Trash2 size={16} />

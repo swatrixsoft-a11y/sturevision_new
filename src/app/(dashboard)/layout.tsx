@@ -48,7 +48,7 @@ export default async function DashboardLayout({
   }
 
   return (
-    <div className="min-h-screen bg-gradient-dark flex">
+    <div className="min-h-screen bg-gradient-light flex">
       {/* Sidebar */}
       <DashboardSidebar />
 

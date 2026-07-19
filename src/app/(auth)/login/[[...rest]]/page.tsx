@@ -3,7 +3,7 @@ import BrandLogo from "@/components/brand/BrandLogo";
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen bg-gradient-dark flex items-center justify-center relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-light flex items-center justify-center relative overflow-hidden">
       <div className="absolute top-1/4 left-1/4 w-80 h-80 bg-emerald-600/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -18,18 +18,18 @@ export default function LoginPage() {
           appearance={{
             elements: {
               rootBox: "w-full",
-              card: "bg-ink-elevated border border-white/10 shadow-2xl rounded-2xl",
-              headerTitle: "text-white",
-              headerSubtitle: "text-slate-400",
+              card: "bg-paper-elevated border border-black/10 shadow-2xl rounded-2xl",
+              headerTitle: "text-slate-900",
+              headerSubtitle: "text-slate-600",
               formButtonPrimary: "btn-brand",
-              formFieldInput: "bg-white/5 border-white/10 text-white placeholder:text-slate-600",
-              formFieldLabel: "text-slate-400",
-              footerAction: "text-slate-400",
-              footerActionLink: "text-emerald-400",
-              dividerLine: "bg-white/10",
-              dividerText: "text-slate-600",
-              socialButtonsBlockButton: "bg-white/5 border-white/10 text-slate-300 hover:bg-white/10",
-              socialButtonsBlockButtonText: "text-slate-300",
+              formFieldInput: "bg-black/5 border-black/10 text-slate-900 placeholder:text-slate-500",
+              formFieldLabel: "text-slate-600",
+              footerAction: "text-slate-600",
+              footerActionLink: "text-emerald-600",
+              dividerLine: "bg-black/10",
+              dividerText: "text-slate-500",
+              socialButtonsBlockButton: "bg-black/5 border-black/10 text-slate-700 hover:bg-black/10",
+              socialButtonsBlockButtonText: "text-slate-700",
             },
           }}
         />

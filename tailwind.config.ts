@@ -42,14 +42,19 @@ const config: Config = {
           "emerald-dark": "#059669",
           "gold-dark": "#d97706",
         },
-        // Canonical dark-green backgrounds — replaces the old inconsistent
-        // #080b14/#0a0d1a/#0a0a12 literals scattered per-page. Lightened
-        // from a near-black L4% to L8-16% so muted text (slate-400/500/600)
-        // keeps enough contrast to stay readable.
+        // Canonical dark-green backgrounds — kept for reference/rollback,
+        // superseded by `paper` now that the app runs on a light base.
         ink: {
           DEFAULT: "#0b1714",
           panel: "#102420",
           elevated: "#152e28",
+        },
+        // Canonical light backgrounds — near-white with a faint emerald
+        // tint for brand cohesion, replacing `ink` as the base surface set.
+        paper: {
+          DEFAULT: "#ffffff",
+          panel: "#f6f9f8",
+          elevated: "#eef3f1",
         },
       },
       fontFamily: {
@@ -65,6 +70,7 @@ const config: Config = {
       backgroundImage: {
         "gradient-brand": "linear-gradient(135deg, #10b981 0%, #f59e0b 100%)",
         "gradient-dark": "linear-gradient(160deg, #0d1f1a 0%, #0b1714 45%, #0a1a15 100%)",
+        "gradient-light": "linear-gradient(160deg, #ffffff 0%, #f3f8f6 50%, #eef5f1 100%)",
         "gradient-card": "linear-gradient(135deg, rgba(16,185,129,0.1) 0%, rgba(245,158,11,0.1) 100%)",
       },
       animation: {

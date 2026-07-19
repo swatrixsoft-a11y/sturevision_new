@@ -12,7 +12,7 @@ import Footer from "@/components/layout/Footer";
 
 export default function LandingPage() {
   return (
-    <main className="min-h-screen bg-gradient-dark overflow-x-hidden">
+    <main className="min-h-screen bg-gradient-light overflow-x-hidden">
       <Navbar />
       <HeroSection />
       <StatsSection />

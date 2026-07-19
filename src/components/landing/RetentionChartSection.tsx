@@ -50,7 +50,7 @@ function CustomTooltip({
 
 export default function RetentionChartSection() {
   return (
-    <section className="py-28 bg-gradient-dark relative overflow-hidden">
+    <section className="py-28 bg-gradient-light relative overflow-hidden">
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-indigo-600/5 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -60,7 +60,7 @@ export default function RetentionChartSection() {
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-indigo-400 font-bold text-sm uppercase tracking-widest mb-4"
+            className="text-indigo-600 font-bold text-sm uppercase tracking-widest mb-4"
           >
             The science behind it
           </motion.p>
@@ -69,7 +69,7 @@ export default function RetentionChartSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-4xl lg:text-5xl font-black text-white mb-5"
+            className="text-4xl lg:text-5xl font-black text-slate-900 mb-5"
           >
             Your memory is{" "}
             <span className="bg-gradient-to-r from-red-400 to-orange-400 bg-clip-text text-transparent">
@@ -81,7 +81,7 @@ export default function RetentionChartSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.15 }}
-            className="text-lg text-slate-400 max-w-2xl mx-auto"
+            className="text-lg text-slate-600 max-w-2xl mx-auto"
           >
             Without revision, you forget 90% of what you study within a month.
             Ebbinghaus proved it in 1885. Sturevision fixes it with AI-timed spaced repetition.
@@ -94,11 +94,11 @@ export default function RetentionChartSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="bg-white/5 rounded-3xl border border-white/10 p-6 lg:p-10 mb-12"
+          className="bg-black/5 rounded-3xl border border-black/10 p-6 lg:p-10 mb-12"
         >
           <div className="flex flex-wrap gap-6 mb-8 justify-between items-start">
             <div>
-              <h3 className="text-white font-bold text-xl mb-1">
+              <h3 className="text-slate-900 font-bold text-xl mb-1">
                 Memory Retention Over 30 Days
               </h3>
               <p className="text-slate-500 text-sm">Based on the Ebbinghaus Forgetting Curve</p>
@@ -113,13 +113,13 @@ export default function RetentionChartSection() {
                     strokeDasharray="5,3"
                   />
                 </svg>
-                <span className="text-slate-400 text-xs">Traditional study</span>
+                <span className="text-slate-600 text-xs">Traditional study</span>
               </div>
               <div className="flex items-center gap-2">
                 <svg width="28" height="4">
                   <line x1="0" y1="2" x2="28" y2="2" stroke="#6366f1" strokeWidth="2.5" />
                 </svg>
-                <span className="text-slate-400 text-xs">With Sturevision</span>
+                <span className="text-slate-600 text-xs">With Sturevision</span>
               </div>
             </div>
           </div>
@@ -228,8 +228,8 @@ export default function RetentionChartSection() {
               className={`rounded-2xl border p-6 ${item.bg} ${item.border}`}
             >
               <div className="text-3xl mb-3">{item.icon}</div>
-              <div className="text-3xl font-black text-white mb-2">{item.stat}</div>
-              <p className="text-slate-400 text-sm leading-relaxed">{item.desc}</p>
+              <div className="text-3xl font-black text-slate-900 mb-2">{item.stat}</div>
+              <p className="text-slate-600 text-sm leading-relaxed">{item.desc}</p>
             </motion.div>
           ))}
         </div>

@@ -25,10 +25,10 @@ const RATING_CONFIG: {
   color: string;
   key: string;
 }[] = [
-  { rating: 0, label: "Again",  emoji: "😓", key: "1", color: "bg-red-500/20 border-red-500/30 text-red-300 hover:bg-red-500/30" },
-  { rating: 1, label: "Hard",   emoji: "😰", key: "2", color: "bg-orange-500/20 border-orange-500/30 text-orange-300 hover:bg-orange-500/30" },
-  { rating: 2, label: "Good",   emoji: "😊", key: "3", color: "bg-blue-500/20 border-blue-500/30 text-blue-300 hover:bg-blue-500/30" },
-  { rating: 3, label: "Easy",   emoji: "😎", key: "4", color: "bg-emerald-500/20 border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/30" },
+  { rating: 0, label: "Again",  emoji: "😓", key: "1", color: "bg-red-500/20 border-red-500/30 text-red-500 hover:bg-red-500/30" },
+  { rating: 1, label: "Hard",   emoji: "😰", key: "2", color: "bg-orange-500/20 border-orange-500/30 text-orange-500 hover:bg-orange-500/30" },
+  { rating: 2, label: "Good",   emoji: "😊", key: "3", color: "bg-blue-500/20 border-blue-500/30 text-blue-500 hover:bg-blue-500/30" },
+  { rating: 3, label: "Easy",   emoji: "😎", key: "4", color: "bg-emerald-500/20 border-emerald-500/30 text-emerald-500 hover:bg-emerald-500/30" },
 ];
 
 const SUBJECTS = [
@@ -90,11 +90,11 @@ function CreateCardModal({
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.95 }}
-        className="w-full max-w-lg bg-ink-elevated border border-white/10 rounded-2xl shadow-2xl overflow-hidden"
+        className="w-full max-w-lg bg-paper-elevated border border-black/10 rounded-2xl shadow-2xl overflow-hidden"
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-white/5">
-          <h2 className="text-base font-bold text-white">Create Flashcard</h2>
-          <button onClick={onClose} className="text-slate-500 hover:text-slate-300">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-black/5">
+          <h2 className="text-base font-bold text-slate-900">Create Flashcard</h2>
+          <button onClick={onClose} className="text-slate-500 hover:text-slate-700">
             <X size={18} />
           </button>
         </div>
@@ -107,10 +107,10 @@ function CreateCardModal({
               <select
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
-                className="flex-1 bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-violet-500/40"
+                className="flex-1 bg-black/5 border border-black/10 rounded-xl px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-violet-500/40"
               >
                 {SUBJECTS.map((s) => (
-                  <option key={s} value={s} className="bg-ink-elevated">
+                  <option key={s} value={s} className="bg-paper-elevated">
                     {s}
                   </option>
                 ))}
@@ -120,7 +120,7 @@ function CreateCardModal({
                   value={customSubject}
                   onChange={(e) => setCustomSubject(e.target.value)}
                   placeholder="Enter subject…"
-                  className="flex-1 bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white placeholder:text-slate-600 outline-none focus:border-violet-500/40"
+                  className="flex-1 bg-black/5 border border-black/10 rounded-xl px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-500 outline-none focus:border-violet-500/40"
                 />
               )}
             </div>
@@ -136,7 +136,7 @@ function CreateCardModal({
               onChange={(e) => setFront(e.target.value)}
               placeholder="What is Newton's second law of motion?"
               rows={3}
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white placeholder:text-slate-600 outline-none focus:border-violet-500/40 resize-none"
+              className="w-full bg-black/5 border border-black/10 rounded-xl px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-500 outline-none focus:border-violet-500/40 resize-none"
             />
           </div>
 
@@ -150,7 +150,7 @@ function CreateCardModal({
               onChange={(e) => setBack(e.target.value)}
               placeholder="Force = mass × acceleration (F = ma)"
               rows={3}
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white placeholder:text-slate-600 outline-none focus:border-violet-500/40 resize-none"
+              className="w-full bg-black/5 border border-black/10 rounded-xl px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-500 outline-none focus:border-violet-500/40 resize-none"
             />
           </div>
 
@@ -169,11 +169,11 @@ function CreateCardModal({
                     "flex-1 py-2 rounded-xl border text-sm font-medium capitalize transition-all",
                     difficulty === d
                       ? d === "easy"
-                        ? "bg-emerald-500/20 border-emerald-500/30 text-emerald-300"
+                        ? "bg-emerald-500/20 border-emerald-500/30 text-emerald-500"
                         : d === "medium"
-                        ? "bg-violet-500/20 border-violet-500/30 text-violet-300"
-                        : "bg-red-500/20 border-red-500/30 text-red-300"
-                      : "bg-white/5 border-white/10 text-slate-500 hover:text-slate-300"
+                        ? "bg-violet-500/20 border-violet-500/30 text-violet-500"
+                        : "bg-red-500/20 border-red-500/30 text-red-500"
+                      : "bg-black/5 border-black/10 text-slate-500 hover:text-slate-700"
                   )}
                 >
                   {d}
@@ -182,13 +182,13 @@ function CreateCardModal({
             </div>
           </div>
 
-          {error && <p className="text-red-400 text-xs">{error}</p>}
+          {error && <p className="text-red-600 text-xs">{error}</p>}
 
           <div className="flex gap-3 pt-2">
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 py-3 rounded-xl border border-white/10 text-slate-400 text-sm font-medium hover:bg-white/5 transition-all"
+              className="flex-1 py-3 rounded-xl border border-black/10 text-slate-600 text-sm font-medium hover:bg-black/5 transition-all"
             >
               Cancel
             </button>
@@ -211,7 +211,7 @@ function CreateCardModal({
 
 function KeyHint({ children }: { children: React.ReactNode }) {
   return (
-    <kbd className="inline-flex items-center px-1.5 py-0.5 rounded border border-white/10 bg-white/5 text-[10px] text-slate-500 font-mono">
+    <kbd className="inline-flex items-center px-1.5 py-0.5 rounded border border-black/10 bg-black/5 text-[10px] text-slate-500 font-mono">
       {children}
     </kbd>
   );
@@ -313,7 +313,7 @@ export default function FlashcardsPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-24">
-        <Loader2 size={32} className="text-violet-400 animate-spin" />
+        <Loader2 size={32} className="text-violet-600 animate-spin" />
       </div>
     );
   }
@@ -325,23 +325,23 @@ export default function FlashcardsPage() {
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="glass-card rounded-3xl p-12 border border-white/5 text-center"
+          className="glass-card rounded-3xl p-12 border border-black/5 text-center"
         >
           <div className="text-6xl mb-4">🎉</div>
-          <h2 className="text-3xl font-black text-white mb-2">Session Complete!</h2>
-          <p className="text-slate-400 mb-8">You reviewed all {cards.length} cards</p>
+          <h2 className="text-3xl font-black text-slate-900 mb-2">Session Complete!</h2>
+          <p className="text-slate-600 mb-8">You reviewed all {cards.length} cards</p>
 
           <div className="flex justify-center gap-10 mb-10">
             <div className="text-center">
-              <div className="text-3xl font-black text-white flex items-center gap-1 justify-center">
-                <Zap size={24} className="text-violet-400" />
+              <div className="text-3xl font-black text-slate-900 flex items-center gap-1 justify-center">
+                <Zap size={24} className="text-violet-600" />
                 {xpEarned}
               </div>
-              <div className="text-slate-600 text-sm mt-1">XP Earned</div>
+              <div className="text-slate-500 text-sm mt-1">XP Earned</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-black text-white">{cards.length}</div>
-              <div className="text-slate-600 text-sm mt-1">Cards Reviewed</div>
+              <div className="text-3xl font-black text-slate-900">{cards.length}</div>
+              <div className="text-slate-500 text-sm mt-1">Cards Reviewed</div>
             </div>
           </div>
 
@@ -354,7 +354,7 @@ export default function FlashcardsPage() {
             </button>
             <button
               onClick={() => setView("browse")}
-              className="flex-1 py-3.5 rounded-2xl border border-white/10 text-slate-300 text-sm font-medium hover:bg-white/5 transition-all"
+              className="flex-1 py-3.5 rounded-2xl border border-black/10 text-slate-700 text-sm font-medium hover:bg-black/5 transition-all"
             >
               Browse All
             </button>
@@ -382,7 +382,7 @@ export default function FlashcardsPage() {
         <div className="max-w-2xl mx-auto space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-2xl md:text-3xl font-black text-white mb-1">Flashcards</h1>
+              <h1 className="text-2xl md:text-3xl font-black text-slate-900 mb-1">Flashcards</h1>
               <p className="text-slate-500 text-sm">0 cards due today</p>
             </div>
             <div className="flex gap-2">
@@ -393,8 +393,8 @@ export default function FlashcardsPage() {
                   className={cn(
                     "px-4 py-2 rounded-xl text-sm font-medium capitalize transition-all",
                     view === v
-                      ? "bg-violet-600/20 text-violet-300 border border-violet-500/20"
-                      : "text-slate-500 hover:text-slate-300 border border-white/5"
+                      ? "bg-violet-600/20 text-violet-500 border border-violet-500/20"
+                      : "text-slate-500 hover:text-slate-700 border border-black/5"
                   )}
                 >
                   {v === "study" ? "📖 Study" : "🗂️ Browse"}
@@ -414,12 +414,12 @@ export default function FlashcardsPage() {
               onCardCreated={(card) => setAllCards((prev) => [card, ...prev])}
             />
           ) : (
-            <div className="glass-card rounded-3xl p-16 border border-white/5 text-center">
+            <div className="glass-card rounded-3xl p-16 border border-black/5 text-center">
               <div className="text-5xl mb-4">🃏</div>
-              <h2 className="text-2xl font-black text-white mb-2">
+              <h2 className="text-2xl font-black text-slate-900 mb-2">
                 {allCards.length > 0 ? "All caught up!" : "No flashcards yet"}
               </h2>
-              <p className="text-slate-400 mb-8 max-w-sm mx-auto">
+              <p className="text-slate-600 mb-8 max-w-sm mx-auto">
                 {allCards.length > 0
                   ? `You have ${allCards.length} card${allCards.length !== 1 ? "s" : ""} but none are due today. Check back tomorrow!`
                   : "Generate flashcards from your notes, or create one manually below."}
@@ -433,7 +433,7 @@ export default function FlashcardsPage() {
                 </Link>
                 <button
                   onClick={() => setShowCreateModal(true)}
-                  className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-white/10 text-slate-300 text-sm font-medium hover:bg-white/5 transition-all"
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-black/10 text-slate-700 text-sm font-medium hover:bg-black/5 transition-all"
                 >
                   <Plus size={16} /> Create Manually
                 </button>
@@ -461,7 +461,7 @@ export default function FlashcardsPage() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl md:text-3xl font-black text-white mb-1">Flashcards</h1>
+            <h1 className="text-2xl md:text-3xl font-black text-slate-900 mb-1">Flashcards</h1>
             <p className="text-slate-500 text-sm">
               {cards.length} card{cards.length !== 1 ? "s" : ""} due today
             </p>
@@ -474,8 +474,8 @@ export default function FlashcardsPage() {
                 className={cn(
                   "px-4 py-2 rounded-xl text-sm font-medium capitalize transition-all",
                   view === v
-                    ? "bg-violet-600/20 text-violet-300 border border-violet-500/20"
-                    : "text-slate-500 hover:text-slate-300 border border-white/5 hover:border-white/10"
+                    ? "bg-violet-600/20 text-violet-500 border border-violet-500/20"
+                    : "text-slate-500 hover:text-slate-700 border border-black/5 hover:border-black/10"
                 )}
               >
                 {v === "study" ? "📖 Study" : "🗂️ Browse"}
@@ -492,7 +492,7 @@ export default function FlashcardsPage() {
                 <span>{reviewedCount} reviewed</span>
                 <span>{cards.length - reviewedCount} remaining</span>
               </div>
-              <div className="h-1.5 bg-white/5 rounded-full overflow-hidden">
+              <div className="h-1.5 bg-black/5 rounded-full overflow-hidden">
                 <motion.div
                   className="h-full rounded-full"
                   style={{ background: "linear-gradient(90deg, #8b5cf6, #3b82f6)" }}
@@ -518,20 +518,20 @@ export default function FlashcardsPage() {
                   <div className={cn("flashcard-card w-full h-full", isFlipped && "flipped")}>
                     {/* Front */}
                     <div
-                      className="flashcard-front glass-card rounded-2xl border border-white/8 p-8 flex flex-col justify-between"
+                      className="flashcard-front glass-card rounded-2xl border border-black/8 p-8 flex flex-col justify-between"
                       style={{ background: "linear-gradient(135deg, rgba(139,92,246,0.08), rgba(59,130,246,0.05))" }}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-xs px-2.5 py-1 rounded-full bg-violet-500/15 text-violet-400 border border-violet-500/20">
+                        <span className="text-xs px-2.5 py-1 rounded-full bg-violet-500/15 text-violet-600 border border-violet-500/20">
                           {current?.subject}
                         </span>
-                        <span className="text-xs text-slate-600">Space to reveal</span>
+                        <span className="text-xs text-slate-500">Space to reveal</span>
                       </div>
                       <div className="text-center">
                         <div className="text-4xl mb-4">❓</div>
-                        <p className="text-white font-bold text-xl leading-relaxed">{current?.front}</p>
+                        <p className="text-slate-900 font-bold text-xl leading-relaxed">{current?.front}</p>
                       </div>
-                      <div className="text-center text-slate-700 text-xs">
+                      <div className="text-center text-slate-400 text-xs">
                         Card {currentIndex + 1} of {cards.length}
                       </div>
                     </div>
@@ -542,18 +542,18 @@ export default function FlashcardsPage() {
                       style={{ background: "linear-gradient(135deg, rgba(16,185,129,0.08), rgba(59,130,246,0.05))" }}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/20">
+                        <span className="text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 border border-emerald-500/20">
                           Answer
                         </span>
-                        <span className="text-xs text-slate-600">Rate: 1 · 2 · 3 · 4</span>
+                        <span className="text-xs text-slate-500">Rate: 1 · 2 · 3 · 4</span>
                       </div>
                       <div className="text-center">
                         <div className="text-4xl mb-4">💡</div>
-                        <p className="text-slate-200 text-base leading-relaxed whitespace-pre-line">
+                        <p className="text-slate-800 text-base leading-relaxed whitespace-pre-line">
                           {current?.back}
                         </p>
                       </div>
-                      <div className="text-center text-slate-700 text-xs">
+                      <div className="text-center text-slate-400 text-xs">
                         Rate your answer below
                       </div>
                     </div>
@@ -564,14 +564,14 @@ export default function FlashcardsPage() {
 
             {/* Hint row */}
             {!isFlipped ? (
-              <p className="text-center text-slate-600 text-sm flex items-center justify-center gap-2">
+              <p className="text-center text-slate-500 text-sm flex items-center justify-center gap-2">
                 <Keyboard size={14} />
                 <span>
                   <KeyHint>Space</KeyHint> or tap card to reveal answer
                 </span>
               </p>
             ) : (
-              <p className="text-center text-slate-600 text-xs flex items-center justify-center gap-1.5">
+              <p className="text-center text-slate-500 text-xs flex items-center justify-center gap-1.5">
                 Press <KeyHint>1</KeyHint><KeyHint>2</KeyHint><KeyHint>3</KeyHint><KeyHint>4</KeyHint> to rate
               </p>
             )}
@@ -652,8 +652,8 @@ function BrowseView({
             className={cn(
               "px-3 py-1.5 rounded-full text-xs font-medium border transition-all",
               subjectFilter === "all"
-                ? "bg-violet-600/20 text-violet-300 border-violet-500/20"
-                : "text-slate-500 border-white/10 hover:text-slate-300"
+                ? "bg-violet-600/20 text-violet-500 border-violet-500/20"
+                : "text-slate-500 border-black/10 hover:text-slate-700"
             )}
           >
             All ({allCards.length})
@@ -667,8 +667,8 @@ function BrowseView({
                 className={cn(
                   "px-3 py-1.5 rounded-full text-xs font-medium border transition-all",
                   subjectFilter === s
-                    ? "bg-violet-600/20 text-violet-300 border-violet-500/20"
-                    : "text-slate-500 border-white/10 hover:text-slate-300"
+                    ? "bg-violet-600/20 text-violet-500 border-violet-500/20"
+                    : "text-slate-500 border-black/10 hover:text-slate-700"
                 )}
               >
                 {s} ({count})
@@ -681,7 +681,7 @@ function BrowseView({
       {/* Cards list */}
       <div className="space-y-3">
         {cards.length === 0 ? (
-          <div className="text-center py-10 text-slate-600 text-sm">
+          <div className="text-center py-10 text-slate-500 text-sm">
             No cards in this subject yet.
           </div>
         ) : (
@@ -691,14 +691,14 @@ function BrowseView({
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.03 }}
-              className="glass-card rounded-xl border border-white/5 hover:border-white/10 transition-all overflow-hidden"
+              className="glass-card rounded-xl border border-black/5 hover:border-black/10 transition-all overflow-hidden"
             >
               <button
                 onClick={() => setExpandedId(expandedId === card._id ? null : card._id)}
                 className="w-full flex items-start gap-4 p-5 text-left"
               >
                 <div className="flex-1 min-w-0">
-                  <p className="text-white font-medium text-sm mb-1">{card.front}</p>
+                  <p className="text-slate-900 font-medium text-sm mb-1">{card.front}</p>
                   {expandedId !== card._id && (
                     <p className="text-slate-500 text-xs leading-relaxed line-clamp-2">{card.back}</p>
                   )}
@@ -708,10 +708,10 @@ function BrowseView({
                     className={cn(
                       "text-xs px-2 py-1 rounded-full border",
                       card.difficulty === "easy"
-                        ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
+                        ? "bg-emerald-500/10 text-emerald-600 border-emerald-500/20"
                         : card.difficulty === "medium"
-                        ? "bg-violet-500/10 text-violet-400 border-violet-500/20"
-                        : "bg-red-500/10 text-red-400 border-red-500/20"
+                        ? "bg-violet-500/10 text-violet-600 border-violet-500/20"
+                        : "bg-red-500/10 text-red-600 border-red-500/20"
                     )}
                   >
                     {card.difficulty}
@@ -729,10 +729,10 @@ function BrowseView({
                     transition={{ duration: 0.2 }}
                     className="px-5 pb-5"
                   >
-                    <div className="pt-3 border-t border-white/5">
-                      <p className="text-xs text-emerald-400 font-medium mb-1.5">Answer</p>
-                      <p className="text-slate-300 text-sm leading-relaxed whitespace-pre-line">{card.back}</p>
-                      <p className="text-xs text-slate-600 mt-2">{card.subject}</p>
+                    <div className="pt-3 border-t border-black/5">
+                      <p className="text-xs text-emerald-600 font-medium mb-1.5">Answer</p>
+                      <p className="text-slate-700 text-sm leading-relaxed whitespace-pre-line">{card.back}</p>
+                      <p className="text-xs text-slate-500 mt-2">{card.subject}</p>
                     </div>
                   </motion.div>
                 )}
@@ -744,7 +744,7 @@ function BrowseView({
         {/* Create button */}
         <button
           onClick={onCreateClick}
-          className="w-full py-4 rounded-xl border border-dashed border-white/10 text-slate-500 hover:border-violet-500/30 hover:text-violet-400 transition-all flex items-center justify-center gap-2 text-sm"
+          className="w-full py-4 rounded-xl border border-dashed border-black/10 text-slate-500 hover:border-violet-500/30 hover:text-violet-600 transition-all flex items-center justify-center gap-2 text-sm"
         >
           <Plus size={16} /> Create new flashcard
         </button>

@@ -67,9 +67,7 @@ export default function AnalyticsPreviewSection() {
   const circumference = 2 * Math.PI * 40;
 
   return (
-    <section className="py-28 bg-gradient-dark relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-ink via-ink to-ink pointer-events-none" />
-
+    <section className="py-28 bg-gradient-light relative overflow-hidden">
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
@@ -77,7 +75,7 @@ export default function AnalyticsPreviewSection() {
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-indigo-400 font-bold text-sm uppercase tracking-widest mb-4"
+            className="text-indigo-600 font-bold text-sm uppercase tracking-widest mb-4"
           >
             Real-time analytics
           </motion.p>
@@ -86,7 +84,7 @@ export default function AnalyticsPreviewSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-4xl lg:text-5xl font-black text-white mb-5"
+            className="text-4xl lg:text-5xl font-black text-slate-900 mb-5"
           >
             Know exactly where you stand
           </motion.h2>
@@ -95,7 +93,7 @@ export default function AnalyticsPreviewSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.15 }}
-            className="text-lg text-slate-400 max-w-xl mx-auto"
+            className="text-lg text-slate-600 max-w-xl mx-auto"
           >
             Every quiz, every flashcard, every session tracked. See your improvement
             in real-time and know exactly which topics need more work.
@@ -116,7 +114,7 @@ export default function AnalyticsPreviewSection() {
               <div className="w-2.5 h-2.5 rounded-full bg-red-500/60" />
               <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/60" />
               <div className="w-2.5 h-2.5 rounded-full bg-green-500/60" />
-              <span className="ml-2 text-slate-500 text-xs">Analytics Dashboard — Physics Class 12</span>
+              <span className="ml-2 text-slate-400 text-xs">Analytics Dashboard — Physics Class 12</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
@@ -136,8 +134,8 @@ export default function AnalyticsPreviewSection() {
                   >
                     <kpi.Icon size={14} className={`${kpi.color} mb-2`} />
                     <div className={`text-lg font-black ${kpi.color}`}>{kpi.value}</div>
-                    <div className="text-slate-600 text-xs">{kpi.label}</div>
-                    <div className="text-slate-500 text-xs mt-0.5">{kpi.change}</div>
+                    <div className="text-slate-400 text-xs">{kpi.label}</div>
+                    <div className="text-slate-400 text-xs mt-0.5">{kpi.change}</div>
                   </div>
                 ))}
               </div>
@@ -147,7 +145,7 @@ export default function AnalyticsPreviewSection() {
                 <div className="flex justify-between items-center mb-4">
                   <div>
                     <h4 className="text-white font-bold text-sm">Score Progress</h4>
-                    <p className="text-slate-500 text-xs mt-0.5">Last 8 quiz sessions</p>
+                    <p className="text-slate-400 text-xs mt-0.5">Last 8 quiz sessions</p>
                   </div>
                   <div className="bg-emerald-500/15 text-emerald-400 text-xs font-bold px-3 py-1 rounded-full border border-emerald-500/20">
                     ↑ +35 pts overall
@@ -168,13 +166,13 @@ export default function AnalyticsPreviewSection() {
                     />
                     <XAxis
                       dataKey="session"
-                      tick={{ fill: "#475569", fontSize: 11 }}
+                      tick={{ fill: "#94a3b8", fontSize: 11 }}
                       axisLine={false}
                       tickLine={false}
                     />
                     <YAxis
                       domain={[30, 100]}
-                      tick={{ fill: "#475569", fontSize: 11 }}
+                      tick={{ fill: "#94a3b8", fontSize: 11 }}
                       axisLine={false}
                       tickLine={false}
                       tickFormatter={(v) => `${v}%`}
@@ -224,7 +222,7 @@ export default function AnalyticsPreviewSection() {
                   ].map((item) => (
                     <div key={item.label} className="flex items-center gap-1.5">
                       <div className={`w-3 h-3 rounded-sm ${item.color}`} />
-                      <span className="text-slate-600 text-xs">{item.label}</span>
+                      <span className="text-slate-400 text-xs">{item.label}</span>
                     </div>
                   ))}
                 </div>
@@ -280,7 +278,7 @@ export default function AnalyticsPreviewSection() {
                     <Target size={15} className="text-red-400" />
                   </div>
                   <div>
-                    <p className="text-red-300 font-bold text-sm mb-1">Weak Topic Detected</p>
+                    <p className="text-red-400 font-bold text-sm mb-1">Weak Topic Detected</p>
                     <p className="text-red-400/70 text-xs leading-relaxed">
                       Electrostatics (55%) — 2 extra sessions scheduled this week.
                     </p>
@@ -293,7 +291,7 @@ export default function AnalyticsPreviewSection() {
                 <div className="flex items-start gap-3">
                   <div className="text-2xl">📅</div>
                   <div>
-                    <p className="text-indigo-300 font-bold text-sm mb-1">Next Revision</p>
+                    <p className="text-indigo-400 font-bold text-sm mb-1">Next Revision</p>
                     <p className="text-slate-400 text-xs">Thermodynamics Ch. 2</p>
                     <p className="text-indigo-400 text-xs font-semibold mt-1">Today at 6:00 PM</p>
                   </div>
@@ -334,7 +332,7 @@ export default function AnalyticsPreviewSection() {
                   </div>
                 </div>
                 <p className="text-white font-bold text-sm">Syllabus Complete</p>
-                <p className="text-slate-500 text-xs mt-1">12 of 18 chapters mastered</p>
+                <p className="text-slate-400 text-xs mt-1">12 of 18 chapters mastered</p>
               </div>
             </div>
           </div>

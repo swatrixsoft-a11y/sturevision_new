@@ -36,23 +36,23 @@ export default function SubjectNotesPage() {
   if (loading || !data) {
     return (
       <div className="flex items-center justify-center py-24">
-        <Loader2 className="animate-spin text-violet-400" size={28} />
+        <Loader2 className="animate-spin text-violet-600" size={28} />
       </div>
     );
   }
 
   return (
     <div className="max-w-3xl mx-auto space-y-6">
-      <Link href="/notes" className="inline-flex items-center gap-1 text-slate-500 hover:text-slate-300 text-sm">
+      <Link href="/notes" className="inline-flex items-center gap-1 text-slate-500 hover:text-slate-700 text-sm">
         <ChevronLeft size={16} /> All subjects
       </Link>
 
-      <h1 className="text-2xl font-bold text-white">{subject} Notes</h1>
+      <h1 className="text-2xl font-bold text-slate-900">{subject} Notes</h1>
 
       {data.locked ? (
-        <div className="rounded-2xl border border-white/5 bg-white/[0.02] p-8 text-center">
-          <Lock className="mx-auto text-slate-600 mb-3" size={28} />
-          <p className="text-slate-300 font-medium">This subject is locked</p>
+        <div className="rounded-2xl border border-black/5 bg-black/[0.02] p-8 text-center">
+          <Lock className="mx-auto text-slate-500 mb-3" size={28} />
+          <p className="text-slate-700 font-medium">This subject is locked</p>
           <p className="text-slate-500 text-sm mt-1">
             Go back and unlock it to see chapters for classes {data.grades[0]}–{data.grades[data.grades.length - 1]}.
           </p>
@@ -69,8 +69,8 @@ export default function SubjectNotesPage() {
             const chapters = data.chaptersByGrade[grade] || [];
             if (chapters.length === 0) return null;
             return (
-              <div key={grade} className="rounded-2xl border border-white/5 bg-white/[0.02] p-4">
-                <p className="text-slate-400 text-xs font-semibold uppercase tracking-wide mb-3">
+              <div key={grade} className="rounded-2xl border border-black/5 bg-black/[0.02] p-4">
+                <p className="text-slate-600 text-xs font-semibold uppercase tracking-wide mb-3">
                   Class {grade}
                 </p>
                 <div className="space-y-2">
@@ -78,14 +78,14 @@ export default function SubjectNotesPage() {
                     <Link
                       key={c.id}
                       href={`/notes/${encodeURIComponent(subject)}/${grade}/${c.id}`}
-                      className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 transition-all"
+                      className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-black/5 transition-all"
                     >
                       {c.type === "pdf" ? (
                         <FileText size={16} className="text-slate-500 flex-shrink-0" />
                       ) : (
-                        <Sparkles size={16} className="text-violet-400 flex-shrink-0" />
+                        <Sparkles size={16} className="text-violet-600 flex-shrink-0" />
                       )}
-                      <span className="text-slate-200 text-sm">{c.title}</span>
+                      <span className="text-slate-800 text-sm">{c.title}</span>
                     </Link>
                   ))}
                 </div>

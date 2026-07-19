@@ -33,7 +33,7 @@ const barColors = [
 
 export default function HeroSection() {
   return (
-    <section className="relative min-h-screen flex items-center pt-20 pb-16 bg-gradient-dark overflow-hidden">
+    <section className="relative min-h-screen flex items-center pt-20 pb-16 bg-gradient-light overflow-hidden">
       {/* Grid + radial background */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -55,7 +55,7 @@ export default function HeroSection() {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-sm font-semibold mb-8"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 text-sm font-semibold mb-8"
             >
               <Sparkles size={14} />
               AI-powered revision for CBSE &amp; JEE
@@ -67,7 +67,7 @@ export default function HeroSection() {
               transition={{ delay: 0.1 }}
               className="text-5xl lg:text-[4.5rem] font-black leading-[1.05] tracking-tight mb-6"
             >
-              <span className="text-white">Stop rereading.</span>
+              <span className="text-slate-900">Stop rereading.</span>
               <br />
               <span className="bg-gradient-to-r from-indigo-400 via-violet-400 to-cyan-400 bg-clip-text text-transparent">
                 Start remembering.
@@ -78,7 +78,7 @@ export default function HeroSection() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="text-lg text-slate-400 leading-relaxed mb-8 max-w-lg"
+              className="text-lg text-slate-600 leading-relaxed mb-8 max-w-lg"
             >
               Upload your notes → AI generates MCQs &amp; flashcards in 30 seconds →
               a smart schedule tells you exactly when to revise. Your brain actually keeps it.
@@ -95,8 +95,8 @@ export default function HeroSection() {
                 "Science-backed spaced repetition schedule",
                 "AI tracks your weak topics automatically",
               ].map((item) => (
-                <div key={item} className="flex items-center gap-3 text-slate-300 text-sm font-medium">
-                  <CheckCircle size={16} className="text-emerald-400 flex-shrink-0" />
+                <div key={item} className="flex items-center gap-3 text-slate-700 text-sm font-medium">
+                  <CheckCircle size={16} className="text-emerald-600 flex-shrink-0" />
                   {item}
                 </div>
               ))}
@@ -117,7 +117,7 @@ export default function HeroSection() {
               </Link>
               <Link
                 href="#how-it-works"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl border border-white/10 text-slate-300 font-semibold hover:border-white/20 hover:text-white hover:bg-white/5 transition-all text-base"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl border border-black/10 text-slate-700 font-semibold hover:border-black/20 hover:text-slate-900 hover:bg-black/5 transition-all text-base"
               >
                 See how it works
               </Link>
@@ -133,7 +133,7 @@ export default function HeroSection() {
                 {["A", "R", "S", "P", "M"].map((l, i) => (
                   <div
                     key={i}
-                    className="w-8 h-8 rounded-full border-2 border-ink flex items-center justify-center text-xs font-bold text-white"
+                    className="w-8 h-8 rounded-full border-2 border-ink flex items-center justify-center text-xs font-bold text-slate-900"
                     style={{ background: `hsl(${225 + i * 28}, 65%, 62%)` }}
                   >
                     {l}
@@ -141,7 +141,7 @@ export default function HeroSection() {
                 ))}
               </div>
               <div>
-                <div className="text-yellow-400 text-xs">★★★★★</div>
+                <div className="text-yellow-600 text-xs">★★★★★</div>
                 <p className="text-slate-500 text-xs">500+ students studying smarter</p>
               </div>
             </motion.div>
@@ -164,7 +164,7 @@ export default function HeroSection() {
                 <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/50" />
                 <div className="w-2.5 h-2.5 rounded-full bg-green-500/50" />
                 <div className="flex-1 mx-3 h-6 bg-white/5 rounded-md border border-white/5 flex items-center px-3">
-                  <span className="text-slate-600 text-xs">sturevision.app/dashboard</span>
+                  <span className="text-slate-400 text-xs">sturevision.app/dashboard</span>
                 </div>
               </div>
 
@@ -177,7 +177,7 @@ export default function HeroSection() {
                 ].map((s) => (
                   <div key={s.label} className={`${s.bg} rounded-xl p-3 border border-white/5`}>
                     <div className={`text-xl font-black ${s.color}`}>{s.value}</div>
-                    <div className="text-slate-500 text-xs mt-0.5">{s.label}</div>
+                    <div className="text-slate-400 text-xs mt-0.5">{s.label}</div>
                   </div>
                 ))}
               </div>
@@ -212,7 +212,7 @@ export default function HeroSection() {
                 </ResponsiveContainer>
                 <div className="flex justify-around mt-1">
                   {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => (
-                    <span key={i} className="flex-1 text-center text-slate-600 text-[10px]">{d}</span>
+                    <span key={i} className="flex-1 text-center text-slate-400 text-[10px]">{d}</span>
                   ))}
                 </div>
               </div>
@@ -223,7 +223,7 @@ export default function HeroSection() {
                   <span className="text-white text-xs font-semibold">📚 Physics — Thermodynamics</span>
                   <span className="text-indigo-400 text-xs">Q5 of 15</span>
                 </div>
-                <p className="text-slate-400 text-xs mb-3 leading-relaxed">
+                <p className="text-slate-300 text-xs mb-3 leading-relaxed">
                   What is the efficiency of a Carnot engine at 127°C and 27°C?
                 </p>
                 <div className="grid grid-cols-2 gap-2">
@@ -232,8 +232,8 @@ export default function HeroSection() {
                       key={i}
                       className={`px-3 py-1.5 rounded-lg text-xs font-medium text-center border ${
                         i === 1
-                          ? "bg-emerald-500/15 border-emerald-500/30 text-emerald-300"
-                          : "border-white/5 text-slate-600"
+                          ? "bg-emerald-500/15 border-emerald-500/30 text-emerald-400"
+                          : "border-white/5 text-slate-400"
                       }`}
                     >
                       {opt}

@@ -114,11 +114,11 @@ export default function NewNotePage() {
 
   return (
     <div className="max-w-2xl mx-auto space-y-6">
-      <Link href="/admin/notes" className="inline-flex items-center gap-1 text-slate-500 hover:text-slate-300 text-sm">
+      <Link href="/admin/notes" className="inline-flex items-center gap-1 text-slate-500 hover:text-slate-700 text-sm">
         <ChevronLeft size={16} /> Notes
       </Link>
 
-      <h1 className="text-xl font-bold text-white">New note</h1>
+      <h1 className="text-xl font-bold text-slate-900">New note</h1>
 
       <div className="grid grid-cols-2 gap-3">
         <div>
@@ -129,7 +129,7 @@ export default function NewNotePage() {
               setGrade(e.target.value);
               setSubject("");
             }}
-            className="w-full mt-1 bg-ink-panel border border-white/10 rounded-lg px-3 py-2 text-sm text-slate-200"
+            className="w-full mt-1 bg-paper-panel border border-black/10 rounded-lg px-3 py-2 text-sm text-slate-800"
           >
             {NOTES_GRADES.map((g) => (
               <option key={g} value={g}>
@@ -143,7 +143,7 @@ export default function NewNotePage() {
           <select
             value={board}
             onChange={(e) => setBoard(e.target.value)}
-            className="w-full mt-1 bg-ink-panel border border-white/10 rounded-lg px-3 py-2 text-sm text-slate-200"
+            className="w-full mt-1 bg-paper-panel border border-black/10 rounded-lg px-3 py-2 text-sm text-slate-800"
           >
             <option>CBSE</option>
             <option>ICSE</option>
@@ -155,7 +155,7 @@ export default function NewNotePage() {
           <select
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
-            className="w-full mt-1 bg-ink-panel border border-white/10 rounded-lg px-3 py-2 text-sm text-slate-200"
+            className="w-full mt-1 bg-paper-panel border border-black/10 rounded-lg px-3 py-2 text-sm text-slate-800"
           >
             <option value="">Choose…</option>
             {subjectsForGrade.map((s) => (
@@ -171,7 +171,7 @@ export default function NewNotePage() {
             value={chapter}
             onChange={(e) => setChapter(e.target.value)}
             placeholder="e.g. Light — Reflection and Refraction"
-            className="w-full mt-1 bg-ink-panel border border-white/10 rounded-lg px-3 py-2 text-sm text-slate-200"
+            className="w-full mt-1 bg-paper-panel border border-black/10 rounded-lg px-3 py-2 text-sm text-slate-800"
           />
         </div>
         <div className="col-span-2">
@@ -179,19 +179,19 @@ export default function NewNotePage() {
           <input
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="w-full mt-1 bg-ink-panel border border-white/10 rounded-lg px-3 py-2 text-sm text-slate-200"
+            className="w-full mt-1 bg-paper-panel border border-black/10 rounded-lg px-3 py-2 text-sm text-slate-800"
           />
         </div>
       </div>
 
-      <div className="flex gap-2 border-b border-white/5">
+      <div className="flex gap-2 border-b border-black/5">
         {(["pdf", "ai"] as Tab[]).map((t) => (
           <button
             key={t}
             onClick={() => setTab(t)}
             className={cn(
               "px-4 py-2 text-sm font-medium border-b-2 -mb-px",
-              tab === t ? "border-violet-500 text-violet-300" : "border-transparent text-slate-500"
+              tab === t ? "border-violet-500 text-violet-500" : "border-transparent text-slate-500"
             )}
           >
             {t === "pdf" ? "Upload PDF" : "AI Generate"}
@@ -205,12 +205,12 @@ export default function NewNotePage() {
             {...getRootProps()}
             className={cn(
               "rounded-2xl border-2 border-dashed p-8 text-center cursor-pointer transition-colors",
-              isDragActive ? "border-violet-500 bg-violet-500/5" : "border-white/10"
+              isDragActive ? "border-violet-500 bg-violet-500/5" : "border-black/10"
             )}
           >
             <input {...getInputProps()} />
-            <Upload className="mx-auto text-slate-600 mb-2" size={24} />
-            <p className="text-slate-400 text-sm">
+            <Upload className="mx-auto text-slate-500 mb-2" size={24} />
+            <p className="text-slate-600 text-sm">
               {file ? file.name : "Drop a PDF here, or click to choose (max 10MB)"}
             </p>
           </div>
@@ -227,7 +227,7 @@ export default function NewNotePage() {
           <button
             onClick={handleGenerate}
             disabled={generating}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-violet-600/20 border border-violet-500/20 text-violet-300 text-sm font-medium disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-violet-600/20 border border-violet-500/20 text-violet-500 text-sm font-medium disabled:opacity-50"
           >
             {generating ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />}
             {generating ? "Generating…" : "Generate with AI"}
@@ -239,7 +239,7 @@ export default function NewNotePage() {
                 value={aiContent}
                 onChange={(e) => setAiContent(e.target.value)}
                 rows={16}
-                className="w-full bg-ink-panel border border-white/10 rounded-lg px-3 py-2 text-sm text-slate-200 font-mono"
+                className="w-full bg-paper-panel border border-black/10 rounded-lg px-3 py-2 text-sm text-slate-800 font-mono"
               />
               <button
                 onClick={handleSaveAi}

@@ -47,11 +47,11 @@ function NotificationDropdown({
   return (
     <div
       ref={ref}
-      className="absolute right-0 top-full mt-2 w-80 bg-ink-elevated border border-white/10 rounded-2xl shadow-2xl z-50 overflow-hidden"
+      className="absolute right-0 top-full mt-2 w-80 bg-paper-elevated border border-black/10 rounded-2xl shadow-2xl z-50 overflow-hidden"
     >
-      <div className="flex items-center justify-between px-4 py-3 border-b border-white/5">
-        <span className="text-sm font-semibold text-slate-300">Notifications</span>
-        <button onClick={onClose} className="text-slate-600 hover:text-slate-400">
+      <div className="flex items-center justify-between px-4 py-3 border-b border-black/5">
+        <span className="text-sm font-semibold text-slate-700">Notifications</span>
+        <button onClick={onClose} className="text-slate-500 hover:text-slate-600">
           <X size={14} />
         </button>
       </div>
@@ -61,12 +61,12 @@ function NotificationDropdown({
           <Loader2 className="w-5 h-5 animate-spin text-emerald-500" />
         </div>
       ) : (
-        <div className="divide-y divide-white/5">
+        <div className="divide-y divide-black/5">
           {/* Streak */}
           <div className="px-4 py-3 flex items-center gap-3">
             <span className="text-2xl">🔥</span>
             <div>
-              <p className="text-sm font-semibold text-white">
+              <p className="text-sm font-semibold text-slate-900">
                 {streak > 0 ? `${streak}-day streak!` : "Start your streak today"}
               </p>
               <p className="text-xs text-slate-500">
@@ -82,18 +82,18 @@ function NotificationDropdown({
             <Link
               href="/flashcards"
               onClick={onClose}
-              className="flex items-center gap-3 px-4 py-3 hover:bg-white/5 transition-colors group"
+              className="flex items-center gap-3 px-4 py-3 hover:bg-black/5 transition-colors group"
             >
               <div className="w-8 h-8 rounded-lg bg-emerald-500/15 flex items-center justify-center flex-shrink-0">
-                <CreditCard size={14} className="text-emerald-400" />
+                <CreditCard size={14} className="text-emerald-600" />
               </div>
               <div className="flex-1">
-                <p className="text-sm font-medium text-white">
+                <p className="text-sm font-medium text-slate-900">
                   {data!.flashcardsDue} flashcard{data!.flashcardsDue !== 1 ? "s" : ""} due
                 </p>
                 <p className="text-xs text-slate-500">Tap to start review session</p>
               </div>
-              <ArrowRight size={14} className="text-slate-600 group-hover:text-slate-400" />
+              <ArrowRight size={14} className="text-slate-500 group-hover:text-slate-600" />
             </Link>
           )}
 
@@ -110,16 +110,16 @@ function NotificationDropdown({
                   key={item.id}
                   href="/scheduler"
                   onClick={onClose}
-                  className="flex items-center gap-3 px-4 py-2.5 hover:bg-white/5 transition-colors group"
+                  className="flex items-center gap-3 px-4 py-2.5 hover:bg-black/5 transition-colors group"
                 >
                   <div className="w-8 h-8 rounded-lg bg-emerald-500/15 flex items-center justify-center flex-shrink-0">
-                    <Calendar size={14} className="text-emerald-400" />
+                    <Calendar size={14} className="text-emerald-600" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium text-white truncate">{item.chapter}</p>
+                    <p className="text-sm font-medium text-slate-900 truncate">{item.chapter}</p>
                     <p className="text-xs text-slate-500">{item.subject}</p>
                   </div>
-                  <ArrowRight size={14} className="text-slate-600 group-hover:text-slate-400" />
+                  <ArrowRight size={14} className="text-slate-500 group-hover:text-slate-600" />
                 </Link>
               ))}
             </div>
@@ -128,16 +128,16 @@ function NotificationDropdown({
           {total === 0 && !loading && (
             <div className="px-4 py-6 text-center">
               <p className="text-slate-500 text-sm">All caught up for today!</p>
-              <p className="text-slate-600 text-xs mt-1">Come back tomorrow for new revisions.</p>
+              <p className="text-slate-500 text-xs mt-1">Come back tomorrow for new revisions.</p>
             </div>
           )}
 
           {/* Footer */}
-          <div className="px-4 py-3 bg-white/2">
+          <div className="px-4 py-3 bg-black/2">
             <Link
               href="/scheduler"
               onClick={onClose}
-              className="text-xs text-emerald-400 hover:text-emerald-300 flex items-center gap-1"
+              className="text-xs text-emerald-600 hover:text-emerald-500 flex items-center gap-1"
             >
               View full revision schedule <ArrowRight size={10} />
             </Link>
@@ -178,21 +178,21 @@ function SearchOverlay({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg bg-ink-elevated border border-white/10 rounded-2xl shadow-2xl overflow-hidden"
+        className="w-full max-w-lg bg-paper-elevated border border-black/10 rounded-2xl shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Input */}
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-white/5">
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-black/5">
           <Search size={16} className="text-slate-500 flex-shrink-0" />
           <input
             ref={inputRef}
             value={query}
             onChange={(e) => onChange(e.target.value)}
             placeholder="Search flashcards, subjects, chapters…"
-            className="flex-1 bg-transparent text-white placeholder:text-slate-600 outline-none text-sm"
+            className="flex-1 bg-transparent text-slate-900 placeholder:text-slate-500 outline-none text-sm"
           />
           {loading && <Loader2 size={14} className="animate-spin text-slate-500 flex-shrink-0" />}
-          <button onClick={onClose} className="text-slate-600 hover:text-slate-400 flex-shrink-0">
+          <button onClick={onClose} className="text-slate-500 hover:text-slate-600 flex-shrink-0">
             <X size={16} />
           </button>
         </div>
@@ -201,7 +201,7 @@ function SearchOverlay({
         <div className="max-h-96 overflow-y-auto">
           {!query && (
             <div className="p-4 space-y-1">
-              <p className="text-xs text-slate-600 uppercase tracking-wide font-medium mb-3">
+              <p className="text-xs text-slate-500 uppercase tracking-wide font-medium mb-3">
                 Quick links
               </p>
               {[
@@ -214,12 +214,12 @@ function SearchOverlay({
                   key={link.href}
                   href={link.href}
                   onClick={onClose}
-                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 transition-colors group"
+                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-black/5 transition-colors group"
                 >
                   <span className="text-lg">{link.icon}</span>
                   <div>
-                    <p className="text-sm font-medium text-slate-300">{link.label}</p>
-                    <p className="text-xs text-slate-600">{link.desc}</p>
+                    <p className="text-sm font-medium text-slate-700">{link.label}</p>
+                    <p className="text-xs text-slate-500">{link.desc}</p>
                   </div>
                 </Link>
               ))}
@@ -237,7 +237,7 @@ function SearchOverlay({
               {/* Flashcard results */}
               {results!.flashcards.length > 0 && (
                 <div className="mb-2">
-                  <p className="text-xs text-slate-600 uppercase tracking-wide font-medium px-2 py-1.5">
+                  <p className="text-xs text-slate-500 uppercase tracking-wide font-medium px-2 py-1.5">
                     Flashcards
                   </p>
                   {results!.flashcards.map((card) => (
@@ -245,23 +245,23 @@ function SearchOverlay({
                       key={card._id}
                       href="/flashcards"
                       onClick={onClose}
-                      className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 transition-colors"
+                      className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-black/5 transition-colors"
                     >
                       <div className="w-8 h-8 rounded-lg bg-emerald-500/15 flex items-center justify-center flex-shrink-0">
-                        <CreditCard size={14} className="text-emerald-400" />
+                        <CreditCard size={14} className="text-emerald-600" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-white truncate">{card.front}</p>
+                        <p className="text-sm font-medium text-slate-900 truncate">{card.front}</p>
                         <p className="text-xs text-slate-500">{card.subject}</p>
                       </div>
                       <span
                         className={cn(
                           "text-[10px] px-1.5 py-0.5 rounded-full border flex-shrink-0",
                           card.difficulty === "easy"
-                            ? "text-emerald-400 border-emerald-500/20 bg-emerald-500/10"
+                            ? "text-emerald-600 border-emerald-500/20 bg-emerald-500/10"
                             : card.difficulty === "hard"
-                            ? "text-red-400 border-red-500/20 bg-red-500/10"
-                            : "text-amber-400 border-amber-500/20 bg-amber-500/10"
+                            ? "text-red-600 border-red-500/20 bg-red-500/10"
+                            : "text-amber-600 border-amber-500/20 bg-amber-500/10"
                         )}
                       >
                         {card.difficulty}
@@ -274,7 +274,7 @@ function SearchOverlay({
               {/* Session results */}
               {results!.sessions.length > 0 && (
                 <div>
-                  <p className="text-xs text-slate-600 uppercase tracking-wide font-medium px-2 py-1.5">
+                  <p className="text-xs text-slate-500 uppercase tracking-wide font-medium px-2 py-1.5">
                     Revision Sessions
                   </p>
                   {results!.sessions.map((session) => (
@@ -282,16 +282,16 @@ function SearchOverlay({
                       key={session._id}
                       href="/scheduler"
                       onClick={onClose}
-                      className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 transition-colors"
+                      className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-black/5 transition-colors"
                     >
                       <div className="w-8 h-8 rounded-lg bg-emerald-500/15 flex items-center justify-center flex-shrink-0">
-                        <Brain size={14} className="text-emerald-400" />
+                        <Brain size={14} className="text-emerald-600" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-white truncate">{session.chapter}</p>
+                        <p className="text-sm font-medium text-slate-900 truncate">{session.chapter}</p>
                         <p className="text-xs text-slate-500">{session.subject}</p>
                       </div>
-                      <span className="text-xs font-bold text-slate-400 flex-shrink-0">
+                      <span className="text-xs font-bold text-slate-600 flex-shrink-0">
                         {session.accuracy}%
                       </span>
                     </Link>
@@ -302,7 +302,7 @@ function SearchOverlay({
           )}
         </div>
 
-        <div className="px-4 py-2 border-t border-white/5 flex items-center gap-4 text-[10px] text-slate-700">
+        <div className="px-4 py-2 border-t border-black/5 flex items-center gap-4 text-[10px] text-slate-400">
           <span>↵ to navigate</span>
           <span>Esc to close</span>
           <span>⌘K to reopen</span>
@@ -400,17 +400,17 @@ export default function DashboardTopbar({ streak = 0 }: { streak?: number }) {
 
   return (
     <>
-      <header className="sticky top-0 z-30 bg-ink/90 backdrop-blur-xl border-b border-white/5 h-16 flex items-center px-4 md:px-8 gap-4">
+      <header className="sticky top-0 z-30 bg-paper/90 backdrop-blur-xl border-b border-black/5 h-16 flex items-center px-4 md:px-8 gap-4">
         {/* Search trigger button */}
         <div className="flex-1 max-w-sm">
           <button
             onClick={() => setSearchOpen(true)}
-            className="w-full relative flex items-center gap-2 bg-white/5 border border-white/5 hover:border-emerald-500/20 rounded-xl pl-9 pr-4 py-2 text-sm text-slate-600 transition-colors text-left"
+            className="w-full relative flex items-center gap-2 bg-black/5 border border-black/5 hover:border-emerald-500/20 rounded-xl pl-9 pr-4 py-2 text-sm text-slate-500 transition-colors text-left"
             suppressHydrationWarning
           >
-            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-600" />
+            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
             Search subjects, chapters…
-            <span className="ml-auto hidden sm:inline text-xs bg-white/5 px-1.5 py-0.5 rounded text-slate-700">
+            <span className="ml-auto hidden sm:inline text-xs bg-black/5 px-1.5 py-0.5 rounded text-slate-400">
               ⌘K
             </span>
           </button>
@@ -424,7 +424,7 @@ export default function DashboardTopbar({ streak = 0 }: { streak?: number }) {
                 setNotifOpen((v) => !v);
                 fetchNotifications();
               }}
-              className="relative p-2 rounded-xl bg-white/5 hover:bg-white/10 transition-colors border border-white/5"
+              className="relative p-2 rounded-xl bg-black/5 hover:bg-black/10 transition-colors border border-black/5"
               suppressHydrationWarning
             >
               <Bell size={18} className="text-slate-500" />
@@ -444,8 +444,8 @@ export default function DashboardTopbar({ streak = 0 }: { streak?: number }) {
           {/* Streak badge */}
           <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-orange-500/10 border border-orange-500/20">
             <span className="text-sm">🔥</span>
-            <span className="text-orange-400 font-bold text-sm">{streak}</span>
-            <span className="text-slate-600 text-xs">days</span>
+            <span className="text-orange-600 font-bold text-sm">{streak}</span>
+            <span className="text-slate-500 text-xs">days</span>
           </div>
 
           {/* User (mobile only — desktop shows in sidebar) */}

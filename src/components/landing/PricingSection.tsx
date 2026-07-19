@@ -64,9 +64,7 @@ export default function PricingSection() {
   }
 
   return (
-    <section id="pricing" className="py-28 bg-gradient-dark relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-ink via-ink to-ink pointer-events-none" />
-
+    <section id="pricing" className="py-28 bg-gradient-light relative overflow-hidden">
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-12">
@@ -74,7 +72,7 @@ export default function PricingSection() {
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-indigo-400 font-bold text-sm uppercase tracking-widest mb-4"
+            className="text-indigo-600 font-bold text-sm uppercase tracking-widest mb-4"
           >
             Pricing
           </motion.p>
@@ -83,7 +81,7 @@ export default function PricingSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-4xl lg:text-5xl font-black text-white mb-5"
+            className="text-4xl lg:text-5xl font-black text-slate-900 mb-5"
           >
             Start free. Upgrade when ready.
           </motion.h2>
@@ -92,7 +90,7 @@ export default function PricingSection() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ delay: 0.15 }}
-            className="text-xl text-slate-400 mb-8"
+            className="text-xl text-slate-600 mb-8"
           >
             No credit card required to start.
           </motion.p>
@@ -103,14 +101,14 @@ export default function PricingSection() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full p-1"
+            className="inline-flex items-center gap-2 bg-black/5 border border-black/10 rounded-full p-1"
           >
             <button
               onClick={() => setYearly(false)}
               className={`px-5 py-2 rounded-full text-sm font-semibold transition-all ${
                 !yearly
                   ? "bg-indigo-600 text-white shadow-sm"
-                  : "text-slate-400 hover:text-white"
+                  : "text-slate-600 hover:text-slate-900"
               }`}
             >
               Monthly
@@ -120,11 +118,11 @@ export default function PricingSection() {
               className={`px-5 py-2 rounded-full text-sm font-semibold transition-all ${
                 yearly
                   ? "bg-indigo-600 text-white shadow-sm"
-                  : "text-slate-400 hover:text-white"
+                  : "text-slate-600 hover:text-slate-900"
               }`}
             >
               Yearly
-              <span className="ml-2 text-xs bg-emerald-500/20 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded-full font-bold">
+              <span className="ml-2 text-xs bg-emerald-500/20 text-emerald-600 border border-emerald-500/20 px-2 py-0.5 rounded-full font-bold">
                 Save 58%
               </span>
             </button>
@@ -138,11 +136,11 @@ export default function PricingSection() {
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="bg-white/5 rounded-3xl border border-white/10 p-8"
+            className="bg-black/5 rounded-3xl border border-black/10 p-8"
           >
             <p className="text-sm font-bold uppercase tracking-widest text-slate-500 mb-3">Free</p>
             <div className="flex items-end gap-1 mb-2">
-              <span className="text-5xl font-black text-white">₹0</span>
+              <span className="text-5xl font-black text-slate-900">₹0</span>
               <span className="text-slate-500 text-sm mb-2">/forever</span>
             </div>
             <p className="text-slate-500 text-sm mb-6">Perfect to try and see if it works for you.</p>
@@ -150,15 +148,15 @@ export default function PricingSection() {
             <ul className="space-y-3 mb-8">
               {FREE_FEATURES.map((f) => (
                 <li key={f} className="flex items-center gap-3">
-                  <CheckCircle size={16} className="text-emerald-400 flex-shrink-0" />
-                  <span className="text-slate-300 text-sm font-medium">{f}</span>
+                  <CheckCircle size={16} className="text-emerald-600 flex-shrink-0" />
+                  <span className="text-slate-700 text-sm font-medium">{f}</span>
                 </li>
               ))}
             </ul>
 
             <button
               onClick={() => router.push("/register")}
-              className="w-full py-3.5 rounded-2xl border border-white/10 text-slate-300 font-bold text-base hover:border-indigo-500/40 hover:text-white hover:bg-white/5 transition-all"
+              className="w-full py-3.5 rounded-2xl border border-black/10 text-slate-700 font-bold text-base hover:border-indigo-500/40 hover:text-slate-900 hover:bg-black/5 transition-all"
             >
               Get started free
             </button>
@@ -173,7 +171,7 @@ export default function PricingSection() {
             className="relative bg-gradient-to-br from-indigo-600 to-violet-700 rounded-3xl border border-indigo-500/50 p-8 shadow-2xl shadow-indigo-600/25"
           >
             {/* Popular badge */}
-            <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-orange-400 to-amber-400 text-white text-xs font-bold px-5 py-1.5 rounded-full shadow-lg shadow-orange-500/30 whitespace-nowrap">
+            <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-orange-400 to-amber-400 text-slate-900 text-xs font-bold px-5 py-1.5 rounded-full shadow-lg shadow-orange-500/30 whitespace-nowrap">
               ✨ Most popular
             </div>
 
@@ -188,7 +186,7 @@ export default function PricingSection() {
               <span className="text-indigo-200 text-sm mb-2">/{yearly ? "year" : "month"}</span>
             </div>
             {yearly && (
-              <p className="text-emerald-300 text-sm font-semibold mb-1 relative">
+              <p className="text-emerald-500 text-sm font-semibold mb-1 relative">
                 ₹83/month — You save ₹189 🎉
               </p>
             )}
@@ -228,11 +226,11 @@ export default function PricingSection() {
               )}
 
               <div className="mt-4 flex items-center justify-center gap-3">
-                <span className="text-indigo-300 text-xs">Pay via</span>
+                <span className="text-indigo-500 text-xs">Pay via</span>
                 {["GPay", "PhonePe", "Paytm", "UPI"].map((m) => (
                   <span
                     key={m}
-                    className="text-xs bg-white/15 text-white px-2 py-0.5 rounded-full font-semibold"
+                    className="text-xs bg-black/15 text-white px-2 py-0.5 rounded-full font-semibold"
                   >
                     {m}
                   </span>

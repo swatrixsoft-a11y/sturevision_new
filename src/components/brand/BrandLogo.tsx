@@ -47,7 +47,7 @@ function BrandMark({ size, className }: { size: BrandLogoProps["size"]; classNam
     <span className={cn("relative inline-flex shrink-0 items-center justify-center", styles.mark, className)}>
       <span className="absolute -inset-1 rounded-[inherit] bg-gradient-to-br from-emerald-400/25 via-emerald-500/25 to-amber-400/25 blur-md transition duration-300 group-hover:opacity-100" />
       <span className="absolute inset-0 rounded-[inherit] bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.45),transparent_28%),linear-gradient(135deg,#10b981_0%,#059669_45%,#f59e0b_100%)] shadow-lg shadow-emerald-500/35" />
-      <span className="absolute inset-[2px] rounded-[inherit] border border-white/30" />
+      <span className="absolute inset-[2px] rounded-[inherit] border border-black/30" />
       <span className="absolute bottom-1 right-1 h-2.5 w-2.5 rounded-full bg-amber-300 shadow-[0_0_16px_rgba(252,211,77,0.85)]" />
       <svg
         className={cn("relative z-10 drop-shadow-sm", styles.icon)}
@@ -89,7 +89,7 @@ function Wordmark({ size, theme }: { size: BrandLogoProps["size"]; theme: BrandL
   return (
     <span className={cn("inline-flex items-baseline font-display font-extrabold tracking-tight", styles.text)}>
       <span className={isLight ? "text-slate-950" : "text-white"}>Stu</span>
-      <span className="text-emerald-400">revision</span>
+      <span className="text-emerald-600">revision</span>
       <span className={cn("ml-1.5 rounded-full bg-amber-300 shadow-[0_0_14px_rgba(252,211,77,0.7)]", styles.dot)} />
     </span>
   );
@@ -98,7 +98,7 @@ function Wordmark({ size, theme }: { size: BrandLogoProps["size"]; theme: BrandL
 export default function BrandLogo({
   href = "/",
   size = "sm",
-  theme = "dark",
+  theme = "light",
   showWordmark = true,
   className,
 }: BrandLogoProps) {

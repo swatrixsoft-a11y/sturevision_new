@@ -39,9 +39,9 @@ export default function DashboardSidebar() {
   return (
     <>
       {/* Desktop sidebar */}
-      <aside className="hidden md:flex fixed left-0 top-0 bottom-0 w-64 flex-col bg-ink-panel border-r border-white/5 z-40">
+      <aside className="hidden md:flex fixed left-0 top-0 bottom-0 w-64 flex-col bg-paper-panel border-r border-black/5 z-40">
         {/* Logo — links to landing page */}
-        <div className="p-6 border-b border-white/5">
+        <div className="p-6 border-b border-black/5">
           <BrandLogo size="sm" />
         </div>
 
@@ -56,15 +56,15 @@ export default function DashboardSidebar() {
                 className={cn(
                   "flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 group",
                   isActive
-                    ? "bg-emerald-600/20 text-emerald-300 border border-emerald-500/20"
-                    : "text-slate-500 hover:text-slate-300 hover:bg-white/5"
+                    ? "bg-emerald-600/20 text-emerald-500 border border-emerald-500/20"
+                    : "text-slate-500 hover:text-slate-700 hover:bg-black/5"
                 )}
               >
                 <item.icon
                   size={18}
                   className={cn(
                     "transition-colors flex-shrink-0",
-                    isActive ? "text-emerald-400" : "text-slate-600 group-hover:text-slate-400"
+                    isActive ? "text-emerald-600" : "text-slate-500 group-hover:text-slate-600"
                   )}
                 />
                 {item.label}
@@ -74,20 +74,20 @@ export default function DashboardSidebar() {
           })}
 
           {/* Divider */}
-          <div className="pt-3 mt-3 border-t border-white/5">
+          <div className="pt-3 mt-3 border-t border-black/5">
             <Link
               href="/"
-              className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-500 hover:text-slate-300 hover:bg-white/5 transition-all"
+              className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-500 hover:text-slate-700 hover:bg-black/5 transition-all"
             >
-              <Home size={18} className="text-slate-600" />
+              <Home size={18} className="text-slate-500" />
               Home page
             </Link>
           </div>
         </nav>
 
         {/* User section — prominent logout */}
-        <div className="p-4 border-t border-white/5">
-          <div className="flex items-center gap-3 p-3 rounded-xl hover:bg-white/5 transition-all cursor-default">
+        <div className="p-4 border-t border-black/5">
+          <div className="flex items-center gap-3 p-3 rounded-xl hover:bg-black/5 transition-all cursor-default">
             {/* Clerk UserButton — click the avatar to get Sign out */}
             <UserButton
               afterSignOutUrl="/"
@@ -98,8 +98,8 @@ export default function DashboardSidebar() {
               }}
             />
             <div className="flex-1 min-w-0">
-              <p className="text-slate-300 text-sm font-medium truncate">My Account</p>
-              <p className="text-slate-600 text-xs flex items-center gap-1">
+              <p className="text-slate-700 text-sm font-medium truncate">My Account</p>
+              <p className="text-slate-500 text-xs flex items-center gap-1">
                 <LogOut size={10} />
                 Click avatar to sign out
               </p>
@@ -109,7 +109,7 @@ export default function DashboardSidebar() {
       </aside>
 
       {/* Mobile bottom nav */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-ink-panel/95 backdrop-blur-xl border-t border-white/5 flex justify-around py-2 px-2">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-paper-panel/95 backdrop-blur-xl border-t border-black/5 flex justify-around py-2 px-2">
         {navItems.slice(0, 4).map((item) => {
           const isActive = pathname === item.href;
           return (
@@ -118,7 +118,7 @@ export default function DashboardSidebar() {
               href={item.href}
               className={cn(
                 "flex flex-col items-center gap-0.5 px-3 py-2 rounded-xl transition-all",
-                isActive ? "text-emerald-400" : "text-slate-600"
+                isActive ? "text-emerald-600" : "text-slate-500"
               )}
             >
               <item.icon size={20} />
@@ -127,7 +127,7 @@ export default function DashboardSidebar() {
           );
         })}
         {/* Home link on mobile */}
-        <Link href="/" className="flex flex-col items-center gap-0.5 px-3 py-2 rounded-xl text-slate-600">
+        <Link href="/" className="flex flex-col items-center gap-0.5 px-3 py-2 rounded-xl text-slate-500">
           <Home size={20} />
           <span className="text-[9px] font-medium">Home</span>
         </Link>

@@ -21,9 +21,9 @@ type QuizState = "loading" | "ready" | "playing" | "feedback" | "finished";
 
 const OPTION_LABELS = ["A", "B", "C", "D"];
 const DIFFICULTY_COLOR = {
-  easy: "text-emerald-400 bg-emerald-400/10 border-emerald-400/20",
-  medium: "text-violet-400 bg-violet-400/10 border-violet-400/20",
-  hard: "text-red-400 bg-red-400/10 border-red-400/20",
+  easy: "text-emerald-600 bg-emerald-400/10 border-emerald-400/20",
+  medium: "text-violet-600 bg-violet-400/10 border-violet-400/20",
+  hard: "text-red-600 bg-red-400/10 border-red-400/20",
 };
 
 export default function QuizPage() {
@@ -126,7 +126,7 @@ export default function QuizPage() {
     return (
       <div className="max-w-2xl mx-auto flex flex-col items-center justify-center min-h-[60vh] gap-4">
         <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-600 to-blue-600 flex items-center justify-center animate-pulse">
-          <Brain size={32} className="text-white" />
+          <Brain size={32} className="text-slate-900" />
         </div>
         <p className="text-slate-500">Loading your quiz...</p>
       </div>
@@ -140,13 +140,13 @@ export default function QuizPage() {
         animate={{ opacity: 1, scale: 1 }}
         className="max-w-2xl mx-auto"
       >
-        <div className="glass-card rounded-3xl p-10 border border-white/5 text-center">
+        <div className="glass-card rounded-3xl p-10 border border-black/5 text-center">
           <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-violet-600 to-blue-600 flex items-center justify-center mx-auto mb-6 shadow-2xl shadow-violet-500/30"
             style={{ animation: "float 3s ease-in-out infinite" }}>
-            <Brain size={40} className="text-white" />
+            <Brain size={40} className="text-slate-900" />
           </div>
-          <h1 className="text-3xl font-black text-white mb-3">Quiz Ready!</h1>
-          <p className="text-slate-400 mb-8">
+          <h1 className="text-3xl font-black text-slate-900 mb-3">Quiz Ready!</h1>
+          <p className="text-slate-600 mb-8">
             {questions.length} questions • 30 seconds each • Answer all to earn XP
           </p>
 
@@ -193,7 +193,7 @@ export default function QuizPage() {
               {current.difficulty}
             </span>
           </div>
-          <div className="h-1.5 bg-white/5 rounded-full overflow-hidden">
+          <div className="h-1.5 bg-black/5 rounded-full overflow-hidden">
             <motion.div
               className="h-full rounded-full"
               style={{ background: "linear-gradient(90deg, #8b5cf6, #3b82f6)" }}
@@ -207,8 +207,8 @@ export default function QuizPage() {
         <div className={cn(
           "w-14 h-14 rounded-2xl flex flex-col items-center justify-center border transition-all",
           timeLeft <= 10
-            ? "bg-red-500/20 border-red-500/30 text-red-400"
-            : "bg-white/5 border-white/10 text-white"
+            ? "bg-red-500/20 border-red-500/30 text-red-600"
+            : "bg-black/5 border-black/10 text-slate-900"
         )}>
           <Clock size={14} className="mb-0.5" />
           <span className="text-lg font-black leading-none">{timeLeft}</span>
@@ -223,12 +223,12 @@ export default function QuizPage() {
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: -40 }}
           transition={{ duration: 0.25 }}
-          className="glass-card rounded-2xl p-7 border border-white/5"
+          className="glass-card rounded-2xl p-7 border border-black/5"
         >
-          <div className="text-xs text-slate-600 font-medium mb-3">
+          <div className="text-xs text-slate-500 font-medium mb-3">
             📌 {current.topic}
           </div>
-          <h2 className="text-white font-bold text-xl leading-relaxed mb-7">
+          <h2 className="text-slate-900 font-bold text-xl leading-relaxed mb-7">
             {current.question}
           </h2>
 
@@ -239,11 +239,11 @@ export default function QuizPage() {
               const isCorrect = i === current.correctAnswer;
               const showResult = quizState === "feedback";
 
-              let optionClass = "bg-white/5 border-white/10 text-slate-300 hover:bg-white/8 hover:border-white/20 cursor-pointer";
+              let optionClass = "bg-black/5 border-black/10 text-slate-700 hover:bg-black/8 hover:border-black/20 cursor-pointer";
               if (showResult) {
-                if (isCorrect) optionClass = "bg-emerald-500/20 border-emerald-500/40 text-emerald-300 cursor-default";
-                else if (isSelected && !isCorrect) optionClass = "bg-red-500/20 border-red-500/40 text-red-300 cursor-default";
-                else optionClass = "bg-white/3 border-white/5 text-slate-600 cursor-default";
+                if (isCorrect) optionClass = "bg-emerald-500/20 border-emerald-500/40 text-emerald-500 cursor-default";
+                else if (isSelected && !isCorrect) optionClass = "bg-red-500/20 border-red-500/40 text-red-500 cursor-default";
+                else optionClass = "bg-black/3 border-black/5 text-slate-500 cursor-default";
               }
 
               return (
@@ -261,13 +261,13 @@ export default function QuizPage() {
                     "w-7 h-7 rounded-lg flex items-center justify-center text-xs font-black flex-shrink-0 mt-0.5",
                     showResult && isCorrect ? "bg-emerald-500 text-white" :
                     showResult && isSelected && !isCorrect ? "bg-red-500 text-white" :
-                    "bg-white/10 text-slate-400"
+                    "bg-black/10 text-slate-600"
                   )}>
                     {OPTION_LABELS[i]}
                   </span>
                   <span className="text-sm leading-relaxed">{option}</span>
-                  {showResult && isCorrect && <span className="ml-auto text-emerald-400">✓</span>}
-                  {showResult && isSelected && !isCorrect && <span className="ml-auto text-red-400">✗</span>}
+                  {showResult && isCorrect && <span className="ml-auto text-emerald-600">✓</span>}
+                  {showResult && isSelected && !isCorrect && <span className="ml-auto text-red-600">✗</span>}
                 </motion.button>
               );
             })}
@@ -294,11 +294,11 @@ export default function QuizPage() {
               <div className="flex-1">
                 <p className={cn(
                   "font-bold text-sm mb-1",
-                  selectedAnswer === current.correctAnswer ? "text-emerald-300" : "text-red-300"
+                  selectedAnswer === current.correctAnswer ? "text-emerald-500" : "text-red-500"
                 )}>
                   {selectedAnswer === current.correctAnswer ? "Correct! +5 XP" : selectedAnswer === -1 ? "Time's up!" : "Incorrect"}
                 </p>
-                <p className="text-slate-400 text-sm leading-relaxed">{current.explanation}</p>
+                <p className="text-slate-600 text-sm leading-relaxed">{current.explanation}</p>
               </div>
             </div>
             <motion.button
@@ -327,29 +327,29 @@ function QuizResults({ results, questions, answers, onRetry, onDashboard }: any)
       className="max-w-2xl mx-auto space-y-5"
     >
       {/* Score card */}
-      <div className="glass-card rounded-3xl p-8 border border-white/5 text-center"
+      <div className="glass-card rounded-3xl p-8 border border-black/5 text-center"
         style={{ background: results.accuracy >= 70 ? "linear-gradient(135deg, rgba(16,185,129,0.08), rgba(59,130,246,0.05))" : "linear-gradient(135deg, rgba(239,68,68,0.08), rgba(245,158,11,0.05))" }}>
         <div className="text-5xl mb-4">{results.accuracy >= 90 ? "🏆" : results.accuracy >= 70 ? "🎉" : results.accuracy >= 50 ? "💪" : "📚"}</div>
         <div className="text-6xl font-black gradient-text mb-2">{results.accuracy}%</div>
-        <p className="text-slate-400 text-lg mb-6">
+        <p className="text-slate-600 text-lg mb-6">
           {correctCount} out of {questions.length} correct
         </p>
 
         <div className="flex justify-center gap-8">
           <div className="text-center">
-            <div className="text-2xl font-black text-white flex items-center gap-1 justify-center">
-              <Zap size={20} className="text-violet-400" />
+            <div className="text-2xl font-black text-slate-900 flex items-center gap-1 justify-center">
+              <Zap size={20} className="text-violet-600" />
               {results.xpEarned || 0}
             </div>
-            <div className="text-slate-600 text-xs mt-1">XP Earned</div>
+            <div className="text-slate-500 text-xs mt-1">XP Earned</div>
           </div>
           <div className="text-center">
-            <div className="text-2xl font-black text-white">{correctCount}</div>
-            <div className="text-slate-600 text-xs mt-1">Correct</div>
+            <div className="text-2xl font-black text-slate-900">{correctCount}</div>
+            <div className="text-slate-500 text-xs mt-1">Correct</div>
           </div>
           <div className="text-center">
-            <div className="text-2xl font-black text-white">{questions.length - correctCount}</div>
-            <div className="text-slate-600 text-xs mt-1">Wrong</div>
+            <div className="text-2xl font-black text-slate-900">{questions.length - correctCount}</div>
+            <div className="text-slate-500 text-xs mt-1">Wrong</div>
           </div>
         </div>
       </div>
@@ -357,13 +357,13 @@ function QuizResults({ results, questions, answers, onRetry, onDashboard }: any)
       {/* Weak topics */}
       {results.weakTopics?.length > 0 && (
         <div className="glass-card rounded-2xl p-5 border border-orange-500/10">
-          <h3 className="text-white font-bold flex items-center gap-2 mb-3">
-            <Target size={16} className="text-orange-400" />
+          <h3 className="text-slate-900 font-bold flex items-center gap-2 mb-3">
+            <Target size={16} className="text-orange-600" />
             Topics to Focus On
           </h3>
           <div className="flex flex-wrap gap-2">
             {results.weakTopics.map((topic: string) => (
-              <span key={topic} className="px-3 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-300 text-xs font-medium">
+              <span key={topic} className="px-3 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-500 text-xs font-medium">
                 {topic}
               </span>
             ))}
@@ -376,7 +376,7 @@ function QuizResults({ results, questions, answers, onRetry, onDashboard }: any)
         <div className="glass-card rounded-2xl p-4 border border-blue-500/10 flex items-center gap-3">
           <span className="text-2xl">📅</span>
           <div>
-            <p className="text-white font-semibold text-sm">Next revision scheduled</p>
+            <p className="text-slate-900 font-semibold text-sm">Next revision scheduled</p>
             <p className="text-slate-500 text-xs">
               {new Date(results.nextRevisionDate).toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })}
             </p>
@@ -397,7 +397,7 @@ function QuizResults({ results, questions, answers, onRetry, onDashboard }: any)
           onClick={onRetry}
           whileHover={{ scale: 1.01 }}
           whileTap={{ scale: 0.99 }}
-          className="flex-1 py-4 rounded-2xl border border-white/10 text-slate-300 font-semibold text-sm hover:bg-white/5 transition-all"
+          className="flex-1 py-4 rounded-2xl border border-black/10 text-slate-700 font-semibold text-sm hover:bg-black/5 transition-all"
         >
           New Quiz
         </motion.button>

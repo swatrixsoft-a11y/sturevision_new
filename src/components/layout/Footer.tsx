@@ -21,7 +21,7 @@ const links = {
 
 export default function Footer() {
   return (
-    <footer className="bg-ink-panel text-slate-400 py-16">
+    <footer className="bg-paper-panel text-slate-600 py-16">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-4 gap-10 mb-12">
           {/* Brand */}
@@ -35,11 +35,11 @@ export default function Footer() {
           {/* Links */}
           {Object.entries(links).map(([section, items]) => (
             <div key={section}>
-              <h4 className="text-white font-bold text-sm mb-4">{section}</h4>
+              <h4 className="text-slate-900 font-bold text-sm mb-4">{section}</h4>
               <ul className="space-y-2.5">
                 {items.map((item) => (
                   <li key={item.label}>
-                    <Link href={item.href} className="text-slate-500 hover:text-slate-300 text-sm transition-colors">
+                    <Link href={item.href} className="text-slate-500 hover:text-slate-700 text-sm transition-colors">
                       {item.label}
                     </Link>
                   </li>
@@ -50,10 +50,10 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-slate-800 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-slate-600 text-sm">
+          <p className="text-slate-500 text-sm">
             © {new Date().getFullYear()} Sturevision. Made with ❤️ for Indian students.
           </p>
-          <p className="text-slate-600 text-sm">
+          <p className="text-slate-500 text-sm">
             Powered by GPT-4o &nbsp;·&nbsp; Built in India 🇮🇳
           </p>
         </div>
