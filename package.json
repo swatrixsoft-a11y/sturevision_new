@@ -28,7 +28,7 @@
     "mongoose": "^8.12.1",
     "next": "14.0.4",
     "next-auth": "^4.24.11",
-    "next-mdx-remote": "^4.4.1",
+    "next-mdx-remote": "^6.0.0",
     "next-sitemap": "^4.2.3",
     "nodemailer": "^6.10.0",
     "paytmchecksum": "^1.5.1",
