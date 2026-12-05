@@ -4,7 +4,6 @@ import Image from "next/image";
 
 import AboutFive from "../Abouts/About-Five";
 import CategoryEight from "../Category/CategoryEight";
-import Image from "next/image";
 import portfolio01 from "../../public/images/portfolio/portfolio-01.jpg";
 import portfolio02 from "../../public/images/portfolio/portfolio-02.jpg";
 import portfolio03 from "../../public/images/portfolio/portfolio-03.jpg";
